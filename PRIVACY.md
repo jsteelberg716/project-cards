@@ -11,6 +11,7 @@ Short version: it stays on your computer.
 - for a regular chat (the Chat side of the app): its name and one sentence of Claude's last answer, so the list can say where it stands
 - an answer you click in the app, for the moment it takes to reach its chat
 - which files a running chat changed, so another chat doesn't undo them
+- the last 40 commands Claude ran in a chat, each with the line that said how it went, to tell whether a goal is proven. What looks like a key or a password is taken out first, though one in an unusual form can slip through. Once a chat hasn't been used for 30 days, the next chat that runs deletes its file. It stays longer if notes in it still wait or you wrote `(without Projects)` in that chat
 
 Rules you want in every project are also written to `~/.claude/rules/projects.md`, where Claude Code looks for them.
 
