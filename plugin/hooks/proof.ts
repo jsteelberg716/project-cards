@@ -46,7 +46,7 @@ const failed = [
 ]
 /** These also stand in the output of tests that passed, so they count only where nothing else tells. */
 const wrong = [/\berror (?:TS|CS|C|LNK)\d+\b/, /^(?:fatal|panic|error)(?:\[\w+\])?:/i, /:\s*(?:fatal )?error:/i, /^Traceback \(most recent call last\)/, /^npm (?:ERR!|error)/]
-const well = /(?<!\b0 )\b(?:passed|passing)\b|\b(?:succeeded|success|all good|no issues found|0 errors?|ok)\b|^PASS\b/i
+const well = /(?<!\b0 )\b(?:passed|passing)\b|\b(?:succeeded|success|all good|no issues found|build complete|0 (?:errors?|failures?)|ok)\b|^PASS\b/i
 /** Whether a line says how something went. Any other line of an output may be a key it printed. */
 export const tells = (s: string) => well.test(s) || failed.some(r => r.test(s))
 /** What an output says of how it went. tail: the line that says it, whole, and none if no line does or the command only shows something. weak: why it is no proof although the command ended well. */

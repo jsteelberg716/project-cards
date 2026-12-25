@@ -59,20 +59,23 @@ export async function either<R>(questions: readonly { question: string }[], show
   try { return await Promise.race([shown, given]) } finally { if (window === mine) window = undefined }
 }
 
-const spot = /project-cards["']?[\\/]+(?:\.[\\/]+)*["']?(?:answers|ears)\b/, bare = /(?:^|[\s"'`=(<>/\\])(?:answers|ears)(?=$|[\s"'`)/\\;&|])/
+const spot = /project-cards["']?[\\/]+(?:\.[\\/]+)*["']?(?:\{[^}\s]*)?(?:answers|ears)\b/, named = /[$%][\w{}():-]+["'%]*[\\/]+["']?(?:\{[^}\s]*)?(?:answers|ears)\b/, bare = /(?:^|[\s"'`=(<>/\\])(?:answers|ears)(?=$|[\s"'`)/\\;&|])/
+/** What a call runs, whatever the tool is called: a shell, a terminal, a helper that starts programs. says: the fields that hold a command. */
+const runs = (x: unknown, says: RegExp, k = ''): string[] => (typeof x === 'string' ? (says.test(k) ? [x] : []) : Array.isArray(x) ? x.flatMap(y => runs(y, says, k)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([n, y]) => runs(y, says, n)) : [])
 /** Whether a tool call touches the place where only the person's answers lie. Only where it goes counts, not what it writes: a text about that place is fine. A shell can hide a path in more ways than can be read here, so this keeps honest work out of there and is no lock. */
 export function meddles(call: Record<string, unknown>, cwd: string, home: string, dir: string): boolean {
   const tool = String(call.tool ?? ''), own = full(dir, cwd, home), here = full('.', cwd, home), there = (p: string) => ['answers', 'ears'].some(x => inside(p, `${own}/${x}`))
   if (tool === 'Read' || tool === 'Grep' || tool === 'Glob') return false
   if (/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(tool)) { const p = call.file_path ?? call.notebook_path; return typeof p === 'string' && there(full(p, cwd, home)) }
-  if (typeof call.command === 'string' && /^(Bash|PowerShell)$/.test(tool)) {
-    const c = call.command.replace(/\$\{?HOME\}?|\$env:USERPROFILE/g, '~')
-    if (spot.test(c) || there(here)) return true
+  const shell = (said: string) => {
+    const c = said.replace(/\$\{?HOME\}?|\$env:USERPROFILE/g, '~')
+    if (spot.test(c) || c.includes(own.slice(own.lastIndexOf('/') + 1)) && named.test(c)) return true
     // from inside the folder the short name is enough, whether the shell stands there already or goes there first
     const at = [here]
     for (const m of c.matchAll(/(?:^|[\s;&|(])(?:cd|pushd|Set-Location|sl)\s+("[^"\n]+"|'[^'\n]+'|[^\s;&|)'"]+)/g)) at.push(full(m[1]!.replace(/^["']|["']$/g, ''), at[at.length - 1]!, home))
     return at.some(there) || at.includes(own) && bare.test(c)
   }
+  if (runs(call, tool.startsWith('mcp__') ? /^(command|cmd|script|code|input|stdin|args|arguments)$/i : /^(command|cmd|script|code|input|stdin)$/i).some(shell)) return true
   const paths = (x: unknown): string[] => (typeof x === 'string' ? (x.length < 1000 && /^(file:|[~./\\]|[A-Za-z]:[\\/])\S/.test(x) && !x.includes('\n') ? [x] : []) : x && typeof x === 'object' ? Object.values(x).flatMap(paths) : [])
   return paths(call).some(p => there(full(p.replace(/^file:\/\//, ''), cwd, home)))
 }

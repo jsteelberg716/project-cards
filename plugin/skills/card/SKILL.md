@@ -18,7 +18,7 @@ It finds the name, picture, color, Xcode project and dev server by itself and sa
 ```bash
 /Applications/Projects.app/Contents/MacOS/Projects -check
 ```
-It says in plain words what is wrong (a missing path, a bad pattern, broken JSON). Leave only when it says "All good."
+It says in plain words what is wrong (a missing path, a bad pattern, broken JSON). Leave only when it says "All good." While the list has a mistake in it, the app shows the last good one, which lies beside it as `projects.before.json`: compare with that when you can't see the mistake, and never put it back over what the person added since.
 
 ## One project
 ```json

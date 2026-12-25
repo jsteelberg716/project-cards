@@ -179,7 +179,7 @@ export function steps(l: readonly Pick<SessionMessage, 'role' | 'text' | 'toolUs
   const from = l.findLastIndex(m => m.role === 'user' && !!clean(m.text) && !CARRIED.test(m.text)), o: string[] = []
   for (const m of l.slice(from + 1)) for (const u of m.toolUses) {
     const i = u.input as { description?: string; command?: string; file_path?: string; notebook_path?: string; query?: string; prompt?: string }, f = i.file_path ?? i.notebook_path ?? '', bad = u.isError ? ' (failed)' : ''
-    const s = u.tool === 'Bash' ? cut(plain(hide(i.description || (i.command ?? '').split('\n')[0]!)), 140) + bad : /^(Edit|Write|MultiEdit|NotebookEdit)$/.test(u.tool) ? `Changed ${B.base(f)}${bad}` : /^(Agent|Task)$/.test(u.tool) ? `Helper: ${cut(plain(i.description ?? i.prompt ?? ''), 140)}` : u.tool === 'WebSearch' ? `Searched the web: ${cut(plain(i.query ?? ''), 120)}` : ''
+    const s = u.tool === 'Bash' ? cut(plain(hide((i.description || (i.command ?? '').split('\n')[0]!).slice(0, 2000))), 140) + bad : /^(Edit|Write|MultiEdit|NotebookEdit)$/.test(u.tool) ? `Changed ${B.base(f)}${bad}` : /^(Agent|Task)$/.test(u.tool) ? `Helper: ${cut(plain(i.description ?? i.prompt ?? ''), 140)}` : u.tool === 'WebSearch' ? `Searched the web: ${cut(plain(i.query ?? ''), 120)}` : ''
     if (s && s !== o[o.length - 1]) o.push(s)
   }
   let left = 3000
@@ -313,7 +313,7 @@ export function stopped(tasks: readonly { id: string; type: string; status: stri
   const l = tasks.filter(t => t.status === 'running' || t.status === 'pending')
   waits = l.some(t => !(t.type === 'shell' && servers.has(t.id)))
   for (const t of l) servers.add(t.id)
-  runs = l.slice(0, 12).map(t => `${t.id} (${t.type}): ${cut(plain(hide(t.description || t.command || '')), 160)}`)
+  runs = l.slice(0, 12).map(t => `${t.id} (${t.type}): ${cut(plain(hide((t.description || t.command || '').slice(0, 2000))), 160)}`)
 }
 /** The turn is over: what was said is written down. asked: whether Claude was asked at all. */
 export async function end($: Engine, m: Me, answer: string, aborted: boolean, asked: boolean): Promise<void> {

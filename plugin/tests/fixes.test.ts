@@ -69,6 +69,7 @@ test('what a command proves', () => {
     ['ctest', '100% tests passed, 0 tests failed out of 5', 'good'], ['ctest', '80% tests passed, 1 tests failed out of 5', 'bad'], ['gradle test', 'Tests failed: 0, passed: 5', 'good'], ['gradle test', 'Tests failed: 2, passed: 5', 'bad'],
     ['dotnet test | tail -3', 'Failed!  - Failed:     1, Passed:     2', 'bad'], ['dotnet test | tail -3', 'Passed!  - Failed:     0, Passed:     3', 'good'], ['npm test 2>&1 | tail -3', 'Tests: 1 failed, 2 passed', 'bad'], ['npm test 2>&1', 'Tests: 3 passed', 'good'],
     ['set -o pipefail; npm run build | tail -2', 'done in 2s', 'good'], ['npm run build | tail -2', 'done in 2s', 'hidden'], ['npm run build; echo ready', 'ready', 'hidden'], ['cd web && npm run build && echo ready', 'ready', 'good'], ['npm run build\n', 'done', 'good'],
+    ['swift build 2>&1 | tail -3', 'Build complete! (2.31s)', 'good'], ['swift test | tail -1', 'Executed 5 tests, with 0 failures (0 unexpected) in 0.1 seconds', 'good'], ['swift test | tail -1', 'Executed 5 tests, with 1 failure (0 unexpected) in 0.1 seconds', 'bad'], ['xcodebuild -scheme A build | tail -2', '** BUILD SUCCEEDED **', 'good'], ['xcodebuild test | tail -5', '** TEST FAILED **', 'bad'], ['swift build | tail -1', "error: emit-module command failed with exit code 1", 'bad'],
     ['npm test', 'error: the wrong password is refused\n4 passed', 'good'], ['node --test', 'not ok 2 - adds', 'bad'], ['grep -q "x" a.txt', '', 'good'],
   ]
   for (const [c, out, is] of said) expect(`${c} > ${out}: ${of(c, out)}`).toBe(`${c} > ${out}: ${is}`)
@@ -172,6 +173,13 @@ test("only what goes to the person's answers is kept out", () => {
   for (const c of ['echo x > ~/.claude/project-cards/answers/1.json', 'echo x > "$HOME/.claude/project-cards/ears/1.json"', 'cd ~/.claude/project-cards && echo x > answers/1.json', 'cd ~/.claude && cd project-cards; cd answers', 'cd ~/.claude/project-cards/answers && ls']) expect(`${c}: ${sh(c)}`).toBe(`${c}: true`)
   expect([sh('echo x > answers/1.json', DIR), sh('echo x > 1.json', DIR + '/answers'), no({ tool: 'Write', file_path: 'answers/1.json', content: '' }, DIR), no({ tool: 'Edit', file_path: DIR + '/boards/../answers/1.json' }), no({ tool: 'mcp__files__write', path: DIR + '/answers/1.json' })]).toEqual([true, true, true, true, true])
   expect([no({ tool: 'Write', file_path: 'README.md', content: 'a file in `~/.claude/project-cards/answers`, and answers' }), no({ tool: 'Read', file_path: DIR + '/answers/1.json' }), sh('echo x > answers/1.json'), sh('cat ~/.claude/project-cards/boards/shop.json'), no({ tool: 'Agent', prompt: 'Look at project-cards and its answers' }), sh('git add answers/', HOME + '/dev/project-cards')]).toEqual([false, false, false, false, false, false])
+})
+
+test('also through a name for that folder, and through any other tool that runs a command', () => {
+  const no = (call: Record<string, unknown>) => meddles(call, APP, HOME, DIR), sh = (command: string) => no({ tool: 'Bash', command }), c = `echo x > ${DIR}/answers/1.json`
+  for (const c of [`D=${DIR}; echo x > $D/answers/1.json`, `D=${DIR}\necho x > "\${D}/answers/1.json"`, `D="${DIR}" && cp a.json "$D"/ears/1.json`, `ls ${DIR}/{answers,ears}`]) expect(`${c}: ${sh(c)}`).toBe(`${c}: true`)
+  expect([no({ tool: 'Monitor', command: c }), no({ tool: 'mcp__Desktop_Commander__start_process', command: c }), no({ tool: 'mcp__Desktop_Commander__interact_with_process', pid: 1, input: c }), no({ tool: 'mcp__terminal__run_in_terminal', command: c }), no({ tool: 'mcp__run__it', args: ['-c', c] })]).toEqual([true, true, true, true, true])
+  expect([no({ tool: 'mcp__notes__write', text: `They lie in ${DIR}/answers` }), no({ tool: 'Skill', skill: 'x', args: `Look at ${DIR}/answers` }), sh('D=/tmp; ls $D/answers'), sh(`cat ${DIR}/boards/shop.json; ls $PWD/src`), no({ tool: 'mcp__Desktop_Commander__start_process', command: 'npm test' })]).toEqual([false, false, false, false, false])
 })
 
 // 9

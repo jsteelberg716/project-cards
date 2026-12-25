@@ -2,7 +2,7 @@
 
 **Your projects, where Claude's list of chats used to be.**
 
-**[Download for Mac](https://github.com/jsteelberg716/project-cards/releases/latest/download/Projects.dmg)**. Free, for macOS 26 and the Claude app. Or take [only the part inside Claude](#install), for the terminal too.
+**[Download for Mac](https://github.com/jsteelberg716/project-cards/releases/latest/download/Projects.dmg)**. Free, for macOS 26 and the Claude app. On Windows, on Linux or in the terminal, take [the part inside Claude](#install).
 
 ![Before and after: Claude's long list of chats turns into project cards and a page for each project](pictures/loop.gif)
 
@@ -15,7 +15,7 @@ It comes in two parts. Take one or both.
 | What it is | An app that sits over the Claude app and turns its left side into cards | A plugin: every chat of a project shares one board |
 | You see | Cards, a page for each project, one list of all that waits for you, usage by project | `/board`, a panel beside the chat |
 | Claude itself | Stays as it is | Gets goals, your rules, notes from earlier chats and parts that already work, without the tools a project hardly uses |
-| Runs on | macOS 26, in the Claude app | Claude Code: desktop app and terminal |
+| Runs on | macOS 26, in the Claude app | Mac, Windows and Linux: Claude Code in the desktop app and in the terminal |
 | Price | Free | Free, open source |
 
 ## Install
@@ -113,7 +113,7 @@ It stays on your computer, in `~/.claude/project-cards`. There is no account and
 - The app changes nothing in Claude itself. It lies over the window and presses Claude's own buttons. If an update of Claude moves things around, it steps aside and says so.
 - The Mac app speaks English. It knows the names of Claude's buttons in all 11 languages of the Claude app, but so far it was only used with the English one.
 - To take the app off: its menu bar icon, Settings, Remove. It asks what should happen to your notes. The plugin goes with `/plugin uninstall projects`.
-- Made and tested on a Mac. The plugin should run on Linux and Windows too, but nobody has tried it there yet. [Tell us](https://github.com/jsteelberg716/project-cards/issues) how it goes.
+- Made and used on a Mac. On Windows the plugin passes all its tests, but it is new there. On Linux nobody has tried it yet. [Tell us](https://github.com/jsteelberg716/project-cards/issues) how it goes.
 - The part inside Claude is open source, all of it is in [plugin](plugin). The Mac app is free, its own code isn't public yet.
 - The pictures show invented projects, and a drawn window around them.
 

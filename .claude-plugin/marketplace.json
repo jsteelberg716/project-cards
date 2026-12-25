@@ -11,7 +11,7 @@
       "name": "projects",
       "source": "./plugin",
       "description": "One board for each project that all its chats share: goals with proof, a later list, memory, parts that work, and lighter chats.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT",
       "category": "productivity",
       "keywords": [
