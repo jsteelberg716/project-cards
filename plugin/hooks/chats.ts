@@ -3,9 +3,11 @@
 import type { EngineInterface as Engine } from 'claude-code'
 
 import * as B from './board'
-import { change, inside, json, map, shared, text, user } from './files'
+import { change, inside, json, map, open, shared, slashes, text, user } from './files'
 import type { Light } from './light'
 import { full, meant, places } from './place'
+import { idles, tells } from './proof'
+import { hide, mask } from './secret'
 import type { Card } from './place'
 
 const HOUR = 3_600_000
@@ -14,7 +16,8 @@ export const known: { looked: number; saved: number; seen: number; light?: { at:
 export let me: Me | undefined
 /** rest: the place for chats about nothing in particular. */
 export type Home = { id: string; name: string; folder: string; rest: boolean }
-export type Run = { cmd: string; at: number; ok: boolean; tail: string }
+/** weak: it ended well, and proves nothing all the same. */
+export type Run = { cmd: string; at: number; ok: boolean; tail: string; weak?: 'idle' | 'hidden' }
 /** This chat, as the others see it, and what it was told last. out: what it goes without, decided when it begins and after a squeeze. kept: what of that it got back. size: what the last answer read. ends: until when Claude keeps that ready. page: the notes the chat goes on with, until they were handed over. lit: when it was made light. apart: the person wrote "(without Projects)", so it is left as Claude makes it. */
 export type Me = B.Busy & { apart?: boolean; home: Home; told?: B.Board; toldOf?: string; mine: string[]; kept: string[]; out?: string[]; runs: Run[]; warned: string[]; fresh?: boolean; size?: number; ends?: number; page?: string; lit?: number[]; sum?: number; from?: number }
 
@@ -63,14 +66,50 @@ async function find($: Engine, dir: string, chat: string, cwd: string, said: str
   return { id, name, folder: root, rest: false }
 }
 const apart = /\(without projects\)/i
+
+// MARK: keys and passwords
+
+/** A command that ran, as it is written down: without its keys and passwords. One that could not be looked through is not written down, only that something ran. */
+export async function noted($: Engine, cmd: string, how: Omit<Run, 'cmd'>): Promise<Run> {
+  const c = await mask($, cmd), t = how.tail && await mask($, how.tail)
+  return { ...how, cmd: c === undefined ? '(left out)' : B.short(c, 400), tail: B.short(t ?? '', 160) }
+}
+/** What an older version wrote down of a chat or a board, without the keys and passwords in it. Whether there were any. */
+async function wash($: Engine, x: Record<string, unknown>): Promise<boolean> {
+  let hit = false
+  const clean = async (o: unknown, k: string) => { const r = map<unknown>(o), s = r[k]; if (typeof s !== 'string' || !s) return; const t = (await mask($, s)) ?? hide(s); if (t !== s) { r[k] = t; hit = true } }
+  const runs = B.list<Run>(x.runs, 'cmd')
+  for (const r of runs) if (r.tail && (idles(r.cmd) || !tells(r.tail))) { r.tail = ''; hit = true }
+  const goals = [...B.list<B.Goal>(x.goals, 'id'), ...B.list<B.Goal>(map<unknown>(x.told).goals, 'id')]
+  await Promise.all([clean(x, 'about'), ...runs.flatMap(r => [clean(r, 'cmd'), clean(r, 'tail')]), ...goals.map(g => clean(g.proof, 'what'))])
+  return hit
+}
+/** Takes keys and passwords out of what older versions wrote down. Looks only at what changed since it last did. */
+export async function scrub($: Engine): Promise<void> {
+  const dir = await shared($), mark = dir + '/washed.json', since = Number(json(await text($, mark))?.at) || 0, now = await $.clock.now()
+  let all = true
+  for (const d of ['busy', 'boards']) for (const f of await $.fs.list(`${dir}/${d}`).catch(() => [])) {
+    if (!f.name.endsWith('.json') || f.mtimeMs < since - 60_000) continue
+    const path = `${dir}/${d}/${f.name}`
+    let done = false
+    for (let i = 0; i < 4 && !done; i++) {
+      const o = await open($, path), x = json(o.text)
+      if (!o.there) { done = true; break }
+      if (!x) break          // damaged, or locked just now: it stays as it is, and is looked at again next time
+      done = !(await wash($, x)) || await $.fs.write(path, (d === 'boards' ? JSON.stringify(x, null, 1) : JSON.stringify(x)) + '\n', { ifVersion: o.version }).then(r => r.isSet, () => false)
+    }
+    all &&= done
+  }
+  if (all) await $.fs.write(mark, JSON.stringify({ at: now }) + '\n')
+}
 export async function mine($: Engine, said = ''): Promise<Me> {
   const chat = await $.session.id()
   if (me?.chat === chat && !said) return me
   const dir = await shared($), cwd = await $.session.cwd()
   if (me?.chat !== chat) {
-    const old = json(await text($, `${dir}/busy/${chat}.json`)) as Partial<Me> | undefined, top = await $.process.run(['git', 'rev-parse', '--show-toplevel'], { cwd, timeoutMs: 4000 }).then(r => (r.exitCode === 0 ? r.stdout.trim() : ''), () => '')
+    const old = json(await text($, `${dir}/busy/${chat}.json`)) as Partial<Me> | undefined, _ = old && await wash($, old as Record<string, unknown>), top = await $.process.run(['git', 'rev-parse', '--show-toplevel'], { cwd, timeoutMs: 4000 }).then(r => (r.exitCode === 0 ? r.stdout.trim() : ''), () => '')
     const home = old?.home ?? (await find($, dir, chat, cwd, said))
-    me = { chat, project: home.id, root: top || cwd, about: old?.about ?? '', at: old?.at ?? 0, working: false, files: old?.files ?? {}, home, told: old?.told ? B.parse(JSON.stringify(old.told)) : undefined, toldOf: old?.toldOf, mine: old?.mine ?? [], kept: old?.kept ?? [], out: Array.isArray(old?.out) ? old.out : undefined, runs: old?.runs ?? [], warned: old?.warned ?? [], size: old?.size, ends: old?.ends, page: old?.page, lit: old?.lit, sum: old?.sum, from: old?.from }
+    me = { chat, project: home.id, root: slashes(top || cwd), about: old?.about ?? '', at: old?.at ?? 0, working: false, files: old?.files ?? {}, home, told: old?.told ? B.parse(JSON.stringify(old.told)) : undefined, toldOf: old?.toldOf, mine: old?.mine ?? [], kept: old?.kept ?? [], out: Array.isArray(old?.out) ? old.out : undefined, runs: old?.runs ?? [], warned: old?.warned ?? [], size: old?.size, ends: old?.ends, page: old?.page, lit: old?.lit, sum: old?.sum, from: old?.from }
     me.apart = old ? old.apart === true : apart.test(await $.session.messages().then(l => l.find(x => x.role === 'user')?.text ?? '', () => ''))
     known.looked = 0; known.saved = 0; known.seen = -1
   }
@@ -79,7 +118,7 @@ export async function mine($: Engine, said = ''): Promise<Me> {
     else if (/\(with projects\)/i.test(said)) me.apart = false
     const home = await find($, dir, chat, cwd, me.about ? '' : said, me.about ? me.home : undefined)
     if (home.id !== me.home.id) { me.home = home; me.project = home.id; known.light = undefined; if (!(await begun($))) { me.out = undefined; $.ui.invalidate('tool.list') } }
-    if (!me.about) me.about = B.short(await $.session.redact(B.line(said)).catch(() => ''), 90)
+    if (!me.about) me.about = B.short((await mask($, B.line(said))) ?? '', 90)
   }
   return me
 }
@@ -94,10 +133,14 @@ export async function others($: Engine, m: Me, now: number): Promise<B.Busy[]> {
   const dir = (await shared($)) + '/busy', l = await $.fs.list(dir).catch(() => []), o: B.Busy[] = []
   for (const f of l) {
     if (!f.name.endsWith('.json') || f.name === m.chat + '.json') continue
-    if (now - f.mtimeMs > 3 * 24 * HOUR) { await $.fs.remove(`${dir}/${f.name}`).catch(() => undefined); continue }
+    if (now - f.mtimeMs > 30 * 24 * HOUR) {          // the chat may be picked up again: what it still needs then stays
+      const b = json(await text($, `${dir}/${f.name}`)) as Partial<Me> | undefined
+      if (b && !b.page && !b.apart) await $.fs.remove(`${dir}/${f.name}`).catch(() => undefined)
+      continue
+    }
     if (now - f.mtimeMs > 3 * HOUR) continue
     const b = json(await text($, `${dir}/${f.name}`)) as B.Busy | undefined
-    if (b && typeof b.chat === 'string' && typeof b.at === 'number' && b.files && typeof b.files === 'object' && (b.project === m.project && !m.home.rest || b.root === m.root)) o.push({ ...b, working: b.working && now - b.at < HOUR / 2 })
+    if (b && typeof b.chat === 'string' && typeof b.at === 'number' && b.files && typeof b.files === 'object' && now - b.at <= 3 * HOUR && (b.project === m.project && !m.home.rest || b.root === m.root)) o.push({ ...b, working: b.working && now - b.at < HOUR / 2 })
   }
   return o.sort((a, b) => b.at - a.at)
 }

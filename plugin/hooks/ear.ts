@@ -2,7 +2,8 @@
 
 import type { EngineInterface as Engine } from 'claude-code'
 
-import { json, map, shared, text } from './files'
+import { inside, json, map, shared, text } from './files'
+import { full } from './shell'
 
 type Said = { id?: unknown; text?: unknown; asked?: unknown; answers?: unknown }
 type Window = { questions: readonly { question: string }[]; give: (a: Record<string, string>) => void }
@@ -58,5 +59,20 @@ export async function either<R>(questions: readonly { question: string }[], show
   try { return await Promise.race([shown, given]) } finally { if (window === mine) window = undefined }
 }
 
-/** Whether a tool call touches the place where only the person's answers lie. */
-export const meddles = (call: unknown) => /project-cards[\s\S]{0,400}\b(answers|ears)\b/.test(JSON.stringify(call ?? ''))
+const spot = /project-cards["']?[\\/]+(?:\.[\\/]+)*["']?(?:answers|ears)\b/, bare = /(?:^|[\s"'`=(<>/\\])(?:answers|ears)(?=$|[\s"'`)/\\;&|])/
+/** Whether a tool call touches the place where only the person's answers lie. Only where it goes counts, not what it writes: a text about that place is fine. A shell can hide a path in more ways than can be read here, so this keeps honest work out of there and is no lock. */
+export function meddles(call: Record<string, unknown>, cwd: string, home: string, dir: string): boolean {
+  const tool = String(call.tool ?? ''), own = full(dir, cwd, home), here = full('.', cwd, home), there = (p: string) => ['answers', 'ears'].some(x => inside(p, `${own}/${x}`))
+  if (tool === 'Read' || tool === 'Grep' || tool === 'Glob') return false
+  if (/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(tool)) { const p = call.file_path ?? call.notebook_path; return typeof p === 'string' && there(full(p, cwd, home)) }
+  if (typeof call.command === 'string' && /^(Bash|PowerShell)$/.test(tool)) {
+    const c = call.command.replace(/\$\{?HOME\}?|\$env:USERPROFILE/g, '~')
+    if (spot.test(c) || there(here)) return true
+    // from inside the folder the short name is enough, whether the shell stands there already or goes there first
+    const at = [here]
+    for (const m of c.matchAll(/(?:^|[\s;&|(])(?:cd|pushd|Set-Location|sl)\s+("[^"\n]+"|'[^'\n]+'|[^\s;&|)'"]+)/g)) at.push(full(m[1]!.replace(/^["']|["']$/g, ''), at[at.length - 1]!, home))
+    return at.some(there) || at.includes(own) && bare.test(c)
+  }
+  const paths = (x: unknown): string[] => (typeof x === 'string' ? (x.length < 1000 && /^(file:|[~./\\]|[A-Za-z]:[\\/])\S/.test(x) && !x.includes('\n') ? [x] : []) : x && typeof x === 'object' ? Object.values(x).flatMap(paths) : [])
+  return paths(call).some(p => there(full(p.replace(/^file:\/\//, ''), cwd, home)))
+}

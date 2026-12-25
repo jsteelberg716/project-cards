@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import * as B from '../hooks/board'
 import * as P from '../hooks/pool'
-import { danger } from '../hooks/git'
+import { danger, touches } from '../hooks/git'
 import * as L from '../hooks/light'
 import * as Long from '../hooks/long'
 import { meant } from '../hooks/place'
@@ -12,10 +12,11 @@ import { written } from '../hooks/shell'
 test('git commands that take in or throw away the work of others are seen', () => {
   const sweep = ['git add -A', 'git add .', 'cd web && git add --all && git commit -m "x"', 'git commit -am "all; of it"', 'git -C ~/app commit -a -m x', 'FOO=1 git add -u', '(git add .)']
   const wipe = ['git reset --hard', 'git stash', 'git stash push -u', 'git checkout .', 'git checkout -- .', 'git restore .', 'git clean -fd', 'npm test; git reset --hard HEAD~1']
-  const fine = ['git add src/a.ts', 'git commit -m "add -A"', 'git status', 'git stash list', 'git stash pop', 'git restore --staged .', 'git checkout main', 'echo "git reset --hard"', 'git commit --amend -m x', 'git log --all', 'git add ./src', 'cat <<EOF\ngit add .\nEOF']
+  const fine = ['git add src/a.ts', 'git commit -m "add -A"', 'git status', 'git stash list', 'git stash pop', 'git restore --staged .', 'git checkout main', 'echo "git reset --hard"', 'git commit --amend -m x', 'git log --all', 'cat <<EOF\ngit add .\nEOF']
   for (const c of sweep) expect(`${c}: ${danger(c)?.kind}`).toBe(`${c}: sweep`)
   for (const c of wipe) expect(`${c}: ${danger(c)?.kind}`).toBe(`${c}: wipe`)
-  for (const c of fine) expect(`${c}: ${danger(c)?.kind}`).toBe(`${c}: undefined`)
+  // one that names its files is fine as long as it reaches none of the others'
+  for (const c of fine) { const d = danger(c); expect(`${c}: ${!!d && touches(d, '/r/src/theirs.ts', '/r', '/home/me')}`).toBe(`${c}: false`) }
   expect(danger('cd /x/y && git add .')?.dir).toBe('/x/y')
   expect(danger('git -C "/x y" add .')?.dir).toBe('/x y')
 })
@@ -140,7 +141,7 @@ test('the pool knows what a request sounds like, and stays out of what should be
 })
 test('nothing of one project, and no key, gets into a piece for all', () => {
   expect(P.leftover('struct FieldNotesMenu {}', 'Field Notes')).toBe('the name Field Notes')
-  expect(P.leftover('let k = "eyJ' + 'a'.repeat(30) + '.' + 'b'.repeat(30) + '"', 'App')).toBe('a key')
+  expect(P.leftover('let k = "eyJ' + 'a'.repeat(30) + '.' + 'b'.repeat(30) + '"', 'App')).toBe('a key or a password')
   expect(P.leftover('struct FloatingMenu {}', 'Field Notes')).toBe(undefined)
 })
 

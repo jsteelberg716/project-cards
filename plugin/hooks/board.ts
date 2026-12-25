@@ -86,9 +86,9 @@ export function beside(others: Busy[], titles: Record<string, string>, now: numb
     return `"${titles[b.chat] ?? (short(b.about, 60) || 'Another chat')}" ${what}`
   }).filter(Boolean).slice(0, 5)
 }
-/** What the person or another chat changed since this chat last heard of the board. */
-export function news(old: Board, now: Board, mine: Set<string>): string[] {
-  const o: string[] = [], had = new Map(old.goals.map(g => [g.id, g]))
+/** What the person or another chat changed since this chat last heard of the board. all: the rules for every project, as they stand in their file. */
+export function news(old: Board, now: Board, mine: Set<string>, all = ''): string[] {
+  const o: string[] = [], u: string[] = [], had = new Map(old.goals.map(g => [g.id, g]))
   for (const g of now.goals) {
     const h = had.get(g.id), t = `"${short(line(g.text), 140)}"`
     if (!h) { if (!mine.has(g.id)) o.push(`new goal (${g.id}) ${t}`) }
@@ -100,9 +100,10 @@ export function news(old: Board, now: Board, mine: Set<string>): string[] {
   }
   const is = new Set(now.goals.map(g => g.id))
   for (const g of old.goals) if (!is.has(g.id)) o.push(`goal taken off: "${short(line(g.text), 100)}"`)
-  const r = new Set(old.rules.map(x => x.id))
-  for (const x of now.rules) if (!r.has(x.id)) o.push(`new rule: ${short(line(x.text), 240)}`)
-  const a = new Set(now.asks.map(x => x.id)), k = new Set(now.rules.map(x => x.id))
-  for (const x of old.asks) if (!a.has(x.id) && !k.has(x.id) && !x.everywhere) o.push(`the person does not want the rule "${short(line(x.text), 100)}"`)
-  return o.slice(0, 12)
+  const r = new Map(old.rules.map(x => [x.id, x.text]))
+  for (const x of now.rules) if (r.get(x.id) !== x.text) u.push(`${r.has(x.id) ? 'a rule now reads' : 'new rule'}: ${short(line(x.text), 240)}`)
+  const a = new Set(now.asks.map(x => x.id)), k = new Set(now.rules.map(x => x.id)), every = new Set(all.split(/\r?\n/).filter(s => /^\s*[-*+] /.test(s)).map(s => line(s.replace(/^\s*[-*+] /, ''))))
+  for (const x of old.rules) if (!k.has(x.id)) u.push(`the person took off the rule "${short(line(x.text), 240)}", it no longer counts`)
+  for (const x of old.asks) if (!a.has(x.id) && !k.has(x.id)) u.push(every.has(line(x.text)) ? `new rule, for every project: ${short(line(x.text), 240)}` : `the person does not want the rule "${short(line(x.text), 100)}"`)
+  return [...o.slice(0, 12), ...u.slice(0, 12)]          // each on its own: many goals must not hide a rule
 }

@@ -5,7 +5,7 @@ import type { EngineInterface as Engine, On } from 'claude-code'
 
 import * as B from './board'
 import { mine, others, titles } from './chats'
-import { change, json, shared, text } from './files'
+import { amend, change, json, open, shared, text } from './files'
 
 const PANE = 'board'
 const tick = atom({ plugin: 'projects', key: 'tick' } as const, 0)          // counts up whenever the files changed: the board draws itself anew
@@ -17,7 +17,8 @@ export async function redraw($: Engine): Promise<void> { await update($, tick, n
 
 /** What the person does on the board. Claude can show that a goal is met; only these check it off. */
 export const acts = {
-  check: (id: string, now: number) => (b: B.Board) => { const g = b.goals.find(x => x.id === id); if (!g) return; if (g.state === 'done') { g.state = g.proof ? 'shown' : 'open'; delete g.done } else { g.state = 'done'; g.done = now; delete g.back } },
+  check: (id: string, now: number) => (b: B.Board) => { const g = b.goals.find(x => x.id === id); if (!g || g.state === 'done') return; g.state = 'done'; g.done = now; delete g.back },
+  reopen: (id: string) => (b: B.Board) => { const g = b.goals.find(x => x.id === id); if (g?.state !== 'done') return; g.state = g.proof ? 'shown' : 'open'; delete g.done },
   back: (id: string, why: string) => (b: B.Board) => { const g = b.goals.find(x => x.id === id); if (!g) return; g.state = 'open'; g.back = B.line(why) || 'Not yet'; delete g.done },
   goal: (t: string, now: number) => (b: B.Board) => { if (B.line(t)) b.goals.push({ id: B.name([...b.goals, ...b.later]), text: B.line(t), state: 'open', made: now, by: 'you' }) },
   dropGoal: (id: string) => (b: B.Board) => { b.goals = b.goals.filter(g => g.id !== id) },
@@ -30,11 +31,12 @@ export const acts = {
   dropRule: (id: string) => (b: B.Board) => { b.rules = b.rules.filter(r => r.id !== id) },
   wrap: (now: number) => (b: B.Board) => { if (b.goals.length > 0) b.shipped.push({ at: now, name: new Date(now).toISOString().slice(0, 10), goals: b.goals.map(g => g.text) }); b.goals = [] },
 }
-/** The rules for every project stand where Claude looks for a person's own rules. */
+/** The rules for every project stand where Claude looks for a person's own rules. What the person wrote there by hand stays. */
 export function everywhere(old: string | undefined, rule: string): string {
-  const l = (old ?? '').split('\n').filter(s => s.startsWith('- ')).map(s => s.slice(2))
-  if (!l.includes(rule)) l.push(B.line(rule))
-  return `# Rules for every project\n\n${l.map(r => '- ' + r).join('\n')}\n`
+  const had = (old ?? '').trimEnd(), l = had.split(/\r?\n/), new1 = '- ' + B.line(rule)
+  if (!had) return `# Rules for every project\n\n${new1}\n`
+  if (l.some(s => s.trim() === new1)) return old!
+  return `${had}${/^\s*[-*+] /.test(l[l.length - 1]!) ? '\n' : '\n\n'}${new1}\n`
 }
 /** Width and height of a PNG, from the first letters of its base64. */
 export function size(base64: string): { w: number; h: number } | undefined {
@@ -75,12 +77,14 @@ export async function offer($: Engine, what: string): Promise<void> {
 async function file($: Engine, id: string): Promise<string> { return `${await shared($)}/boards/${id}.json` }
 async function act($: Engine, f: (b: B.Board) => void): Promise<void> {
   const { home } = await mine($)
-  await change($, await file($, home.id), B.parse, b => { f(b); return 'ok' })
+  const p = await file($, home.id)
+  if ((await change($, p, B.parse, b => { f(b); return 'ok' })) === undefined) $.ui.toast(`Nothing was changed: ${p} could not be read or written`, { timeoutMs: 7000 })
   await redraw($)
 }
-async function forAll($: Engine, rule: string): Promise<void> {
-  const p = (await shared($)).replace(/project-cards$/, 'rules/projects.md')
-  await $.fs.write(p, everywhere(await text($, p), rule))
+async function forAll($: Engine, rule: string): Promise<boolean> {
+  const p = (await shared($)).replace(/project-cards$/, 'rules/projects.md'), put = await amend($, p, s => everywhere(s, rule)).catch(() => false)
+  if (!put) $.ui.toast(`The rule could not be written to ${p}`, { timeoutMs: 7000 })
+  return put
 }
 let watch: { cancel(): void } | undefined, seen = ''
 /** Other chats write the same file: a look now and then, as long as the board is open. */
@@ -93,7 +97,7 @@ async function look($: Engine): Promise<void> {
 export function pane(on: On): void {
   on('command.run', { command: 'board' }, async $ => {
     const home = (await mine($)).home, up = await $.ui.open({ id: PANE, title: 'Board' }).catch(() => ({ isPlaced: false }))
-    if (!up.isPlaced) return { text: words(home.name, B.parse(await text($, await file($, home.id)))) }
+    if (!up.isPlaced) { const p = await file($, home.id), f = await open($, p); return { text: f.broken ? `The file of this board can't be read: ${p}` : words(home.name, B.parse(f.text)) } }
     await redraw($)
     watch ??= $.clock.every(3000, () => void look($).catch(() => undefined))
     return { text: `The board of ${home.name} is open.` }
@@ -101,7 +105,7 @@ export function pane(on: On): void {
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Button, Image, Input, Progress, Text } = $.ui.resolve(e)
     await read($, tick)
-    const m = await mine($), b = B.parse(await text($, await file($, m.home.id))), now = await $.clock.now(), sent = await read($, back), tab = await read($, part), dir = await shared($)
+    const m = await mine($), path = await file($, m.home.id), f = await open($, path), b = B.parse(f.text), now = await $.clock.now(), sent = await read($, back), tab = await read($, part), dir = await shared($)
     const done = b.goals.filter(g => g.state === 'done'), shown = b.goals.filter(g => g.state === 'shown'), left = b.goals.filter(g => g.state === 'open'), all = b.goals.length > 0 && done.length === b.goals.length
     if (e.props.placement === 'widget') return <Box flexDirection="column" padding="sm" gap="xs"><Text weight="semibold">{m.home.name}</Text><Text dimColor>{b.goals.length === 0 ? 'No goals yet' : `${done.length} of ${b.goals.length} done${shown.length ? `, ${shown.length} to check` : ''}`}</Text></Box>
     const room = Math.max(12, e.props.bodyColumns - 4), pics = new Map<string, Picture>()
@@ -115,6 +119,7 @@ export function pane(on: On): void {
       <Box flexDirection="column" gap="md" padding="sm">
         <Box flexDirection="column" gap="xs">
           <Text size="heading" weight="semibold">{m.home.name}</Text>
+          {f.broken && <Text color="error">The file of this board can't be read. Nothing is lost and nothing is written to it until it is right again: {path}</Text>}
           {b.goals.length > 0 && <Progress label={all ? 'All goals checked off' : `${done.length} of ${b.goals.length} checked off`} value={done.length} max={b.goals.length} color={all ? 'success' : 'claude'} />}
         </Box>
         <Box gap="xs">{tabs.map(([k, t]) => <Button key={'tab-' + k} variant={tab === k ? 'primary' : 'secondary'} onPress={() => update($, part, () => k)}>{t}</Button>)}</Box>
@@ -138,7 +143,7 @@ export function pane(on: On): void {
                 <Text weight="medium">{r.text}</Text>
                 <Box gap="xs" flexWrap="wrap">
                   <Button key={'yes-' + r.id} variant="primary" onPress={() => act($, acts.yes(r.id, false))}>Yes, here</Button>
-                  <Button key={'all-' + r.id} onPress={async () => { await forAll($, r.text); await act($, acts.yes(r.id, true)) }}>In every project</Button>
+                  <Button key={'all-' + r.id} onPress={async () => { if (await forAll($, r.text)) await act($, acts.yes(r.id, true)) }}>In every project</Button>
                   <Button key={'nay-' + r.id} onPress={() => act($, acts.no(r.id))}>No</Button>
                 </Box>
               </Box>))}
@@ -155,7 +160,7 @@ export function pane(on: On): void {
           </Box>
           {done.length > 0 && <Box flexDirection="column" gap="xs">
             {head('Checked off')}
-            {done.slice(-8).map(g => <Box key={'d-' + g.id} gap="sm" justifyContent="space-between"><Box flexShrink={1} flexGrow={1}><Text dimColor>✓ {g.text}</Text></Box><Button key={'undo-' + g.id} plain dimColor label={`Open "${B.short(g.text, 60)}" again`} onPress={() => act($, acts.check(g.id, now))}><Text>↩</Text></Button></Box>)}
+            {done.slice(-8).map(g => <Box key={'d-' + g.id} gap="sm" justifyContent="space-between"><Box flexShrink={1} flexGrow={1}><Text dimColor>✓ {g.text}</Text></Box><Button key={'undo-' + g.id} plain dimColor label={`Open "${B.short(g.text, 60)}" again`} onPress={() => act($, acts.reopen(g.id))}><Text>↩</Text></Button></Box>)}
             {all && <Box><Button key="wrap" variant="primary" onPress={() => act($, acts.wrap(now))}>Start the next list</Button></Box>}
           </Box>}
         </Box>}

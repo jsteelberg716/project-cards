@@ -1,19 +1,21 @@
 import type { EngineInterface as Engine, Register } from 'claude-code'
 
 import * as B from './board'
-import { begun, known, me, mine, moved, others, save, titles } from './chats'
+import { begun, known, me, mine, moved, noted, others, save, scrub, titles } from './chats'
 import type { Me } from './chats'
-import { change, inside, json, shared, text, user } from './files'
+import { change, inside, json, open, shared, slashes, text, user } from './files'
 import { either, listen, meddles } from './ear'
-import { danger } from './git'
+import { danger, dirty, touches } from './git'
 import * as L from './light'
-import { begin, chose, end, engines, give, hand, heard, LATER, lighten, lowered, midway, quote, rise, skills, slip, spoke, squeezed, stopped, uttered, wished } from './long'
+import { abandon, begin, chose, end, engines, give, hand, heard, LATER, lighten, lowered, midway, quote, rise, skills, slip, spoke, squeezed, stopped, uttered, wished } from './long'
 import { offer, pane, redraw } from './pane'
 import * as P from './pool'
+import { idles, outcome } from './proof'
 import { about, store, take } from './pool'
 import { closing, keep, notes, pick } from './recall'
 import type { Note } from './recall'
-import { written } from './shell'
+import { mask, secret } from './secret'
+import { full, written } from './shell'
 
 const TOOL = 'mcp__projects__project'
 const HOUR = 3_600_000
@@ -39,6 +41,8 @@ async function brief($: Engine, m: Me): Promise<{ role: 'user'; text: string; to
   return o
 }
 
+/** The rules the person set for every project. */
+const everyRule = async ($: Engine) => (await text($, (await shared($)).replace(/project-cards$/, 'rules/projects.md'))) ?? ''
 const boardFile = async ($: Engine, m: Me) => `${await shared($)}/boards/${m.home.id}.json`
 async function light($: Engine, anew = false): Promise<L.Light> {
   const now = await $.clock.now()
@@ -57,14 +61,16 @@ async function away($: Engine, m: Me, anew = false): Promise<L.Extra[]> {
   return l.on ? l.extras.filter(x => m.out!.includes(x.id) && !m.kept.includes(x.id)) : []
 }
 async function tell($: Engine, m: Me): Promise<string | undefined> {
-  const path = await boardFile($, m), dir = await shared($), now = await $.clock.now(), v = (await $.fs.stat(path).catch(() => undefined))?.version ?? 0
-  const b = B.parse(await text($, path)), first = !m.told || m.toldOf !== m.home.id
+  const path = await boardFile($, m), dir = await shared($), now = await $.clock.now(), f = await open($, path), v = f.version
+  const b = B.parse(f.text), first = !m.told || m.toldOf !== m.home.id
   let said: string | undefined
+  if (f.broken && !first) { known.looked = now; return undefined }          // else every goal would seem to be taken off
   if (first) {
     const parts = await kept($, dir), old = await $.fs.list(`${dir}/memory/${m.home.id}`).catch(() => [])
     said = B.page({ name: m.home.name, project: m.home.id, board: b, parts, ready: parts.filter(p => P.ready(p, dir)).map(p => p.id), others: await others($, m, now), titles: await titles($), out: (await away($, m)).filter(x => x.kind !== 'skills').map(x => x.name), notes: old.some(f => f.name.endsWith('.md') && f.size > 0), rest: m.home.rest, now })
+    if (f.broken) said += `\n\nThe file of this board can't be read right now, so what it holds is missing above, and nothing can be written to it: ${path}. Tell the person. Never start it anew.`
   } else {
-    const n = B.news(m.told!, b, new Set(m.mine))
+    const n = B.news(m.told!, b, new Set(m.mine), await everyRule($))
     if (n.length > 0) said = `The board of ${m.home.name} changed:\n${n.map(x => '- ' + x).join('\n')}`
   }
   const same = v === known.seen && !first
@@ -97,12 +103,6 @@ async function hint($: Engine, m: Me, words: string): Promise<string | undefined
 const picture = /\.(png|jpe?g|gif|webp|heic|pdf|mp4|mov|webm)$/i
 const quiet = /\.(md|mdx|txt|log|json5?)$/i
 const last = (m: Me) => { let f = '', at = 0; for (const [p, t] of Object.entries(m.files)) if (t > at && !quiet.test(p)) { f = p; at = t } return { f, at } }
-/** The line of an output that says how it went. */
-function outcome(out: string): { tail: string; bad: boolean } {
-  const l = out.replace(/\x1b\[[0-9;]*m/g, '').split('\n').map(s => s.trim()).filter(Boolean)
-  const bad = l.find(s => /\b[1-9]\d* (failed|failures?|failing|errors?)\b|\bBUILD FAILED\b|^FAILED\b|\bTests? failed\b/i.test(s)), good = [...l].reverse().find(s => /\b(passed|succeeded|passing|success|all good|0 errors?|ok)\b/i.test(s))
-  return { tail: B.short(bad ?? good ?? l[l.length - 1] ?? '', 160), bad: !!bad }
-}
 async function prove($: Engine, m: Me, a: Ask, g: B.Goal, now: number): Promise<B.Proof | string> {
   const c = last(m)
   if (a.picture) {
@@ -116,12 +116,13 @@ async function prove($: Engine, m: Me, a: Ask, g: B.Goal, now: number): Promise<
     return { kind: 'picture', what: B.short(B.line(a.text ?? '') || B.base(p), 200), path: kept, at: now }
   }
   if (a.command) {
-    const w = B.line(a.command), r = [...m.runs].reverse().find(x => B.line(x.cmd).includes(w) || w.length > 12 && w.includes(B.line(x.cmd)))
+    const w = B.line((await mask($, a.command)) ?? ''), r = w &&  [...m.runs].reverse().find(x => B.line(x.cmd).includes(w) || w.length > 12 && w.includes(B.line(x.cmd)))
     if (!r) return `No command like "${B.short(w, 80)}" ran to its end in this chat. Run it, then show it.`
-    if (/^\s*(cd \S+ *(&&|;) *)?(echo|printf|true|:|ls|cat|head|tail|pwd|date|sleep|which|git (status|log|diff))\b[^&|;]*$/.test(r.cmd)) return 'That command checks nothing. Show a test, a build or a check that can fail.'
+    if (r.weak === 'idle' || idles(r.cmd)) return 'That command checks nothing. Show a test, a build or a check that can fail.'
     if (!r.ok) return `That command did not pass: ${r.tail || 'it ended with an error'}. Fix it, run it again, then show it.`
+    if (r.weak === 'hidden') return 'Whether that command passed can\'t be seen: something after it, such as "| tail", hides it when it fails, and its output doesn\'t say it passed. Run the check by itself, then show it.'
     if (r.at < c.at) return `You changed ${B.base(c.f)} after that command ran (${B.ago(now - r.at)}). Run it again, then show it.`
-    return { kind: 'test', what: B.short(`${B.line(a.text ?? '') ? B.line(a.text!) + ' · ' : ''}${B.short(B.line(r.cmd), 90)} · ${r.tail || 'passed'}`, 260), at: r.at }
+    return { kind: 'test', what: B.short(`${B.line(a.text ?? '') ? ((await mask($, B.line(a.text!))) ?? '') + ' · ' : ''}${B.short(B.line(r.cmd), 90)} · ${r.tail || 'passed'}`, 260), at: r.at }
   }
   return 'Show something: "picture" with the path of a screenshot you took, or "command" with a test, build or check that passed in this chat.'
 }
@@ -131,13 +132,15 @@ async function prove($: Engine, m: Me, a: Ask, g: B.Goal, now: number): Promise<
 async function answer($: Engine, m: Me, a: Ask): Promise<string> {
   const dir = await shared($), now = await $.clock.now(), path = await boardFile($, m), said = [...(a.list ?? []), ...(a.do === 'prove' ? [] : [a.text ?? ''])].map(B.line).filter(Boolean)
   const edit = async (f: (b: B.Board) => string): Promise<string> => {
-    let b: B.Board | undefined
-    const r = await change($, path, B.parse, x => { b = x; return f(x) })
-    if (b) m.told = b
+    let b: B.Board | undefined, n: string[] = []
+    const all = await everyRule($), was = m.toldOf === m.home.id ? m.told : undefined
+    const r = await change($, path, B.parse, x => { n = was ? B.news(was, x, new Set(m.mine), all) : []; b = x; return f(x) })
+    if (r === undefined) return (await open($, path)).broken ? `Nothing was written: the file of this board can't be read, ${path}. Tell the person. Don't start it anew, their goals are in it.` : 'The board could not be written. Go on without it.'
+    if (b && was) m.told = b
     known.seen = (await $.fs.stat(path).catch(() => undefined))?.version ?? 0
     await save($, m, now)
     await redraw($).catch(() => undefined)
-    return r ?? 'The board could not be written. Go on without it.'
+    return n.length > 0 ? `${r}\nWhat else changed on the board since you last heard of it:\n${n.map(x => '- ' + x).join('\n')}` : r
   }
   const left = (b: B.Board) => { const n = b.goals.filter(g => g.state === 'open').length, w = b.goals.filter(g => g.state === 'shown').length; return `${n} to do${w ? `, ${w} waiting for their check` : ''}.` }
   switch (a.do) {
@@ -192,6 +195,7 @@ async function answer($: Engine, m: Me, a: Ask): Promise<string> {
       const files: string[] = [], gone: string[] = []
       for (const f of a.files.slice(0, 12)) { const p = f.startsWith('/') || /^[A-Za-z]:/.test(f) ? f : `${m.root}/${f}`; (await $.fs.exists(p).catch(() => false) ? files : gone).push(p) }
       if (files.length === 0) return `None of these files is there: ${gone.join(', ')}`
+      if (secret([...said, a.how ?? ''].join('\n'))) return 'There is a key or a password in what you wrote about it. Say it without that.'
       const name = B.short(said[0]!, 70), id = B.slug(name)
       if (a.ready) {
         if (gone.length > 0) return `Not there: ${gone.join(', ')}`
@@ -199,7 +203,8 @@ async function answer($: Engine, m: Me, a: Ask): Promise<string> {
         if (typeof at === 'string') return at
         files.splice(0, files.length, ...at)
       }
-      await change($, dir + '/parts.json', s => ({ v: 1, parts: B.list<B.Part>(json(s)?.parts, 'id', 'name', 'project') }), x => { x.parts = [...x.parts.filter(p => p.id !== id), { id, name, what: B.short(said.slice(1).join(' ') || name, 300), project: m.home.id, files, how: a.how ? B.short(B.line(a.how), 600) : undefined, made: now, chat: m.chat }]; return id })
+      const put = await change($, dir + '/parts.json', s => ({ v: 1, parts: B.list<B.Part>(json(s)?.parts, 'id', 'name', 'project') }), x => { x.parts = [...x.parts.filter(p => p.id !== id), { id, name, what: B.short(said.slice(1).join(' ') || name, 300), project: m.home.id, files, how: a.how ? B.short(B.line(a.how), 600) : undefined, made: now, chat: m.chat }]; return id })
+      if (put === undefined) return `It was not kept: ${dir}/parts.json could not be written. Tell the person if it happens again.`
       return `Kept as "${name}"${a.ready ? `, ready to be taken (id ${id})` : ''}. Every project can use it now.${gone.length ? ` Left out, not there: ${gone.join(', ')}` : ''}`
     }
     case 'take': {
@@ -251,8 +256,8 @@ async function answer($: Engine, m: Me, a: Ask): Promise<string> {
 // MARK: files
 
 /** This chat changed a file. What to say if another chat changed it too. */
-async function changed($: Engine, m: Me, p: string, now: number): Promise<string | undefined> {
-  const b = (await others($, m, now)).find(x => now - (x.files[p] ?? 0) < HOUR && !m.warned.includes(x.chat + p + x.files[p])), had = p in m.files
+async function changed($: Engine, m: Me, path: string, now: number): Promise<string | undefined> {
+  const p = slashes(path), b = (await others($, m, now)).find(x => now - (x.files[p] ?? 0) < HOUR && !m.warned.includes(x.chat + p + x.files[p])), had = p in m.files
   if (b) m.warned.push(b.chat + p + b.files[p])
   m.files[p] = now
   if (!had || now - known.saved > 15_000) await save($, m, now)
@@ -312,6 +317,7 @@ export const register: Register = on => {
     await listen($, () => ({ working: me?.working === true, began })).catch(() => undefined)
     await $.command.register({ name: 'board', description: 'The board of this project: its goals and their proof, what waits for you, ideas for later, rules' })
     const r = await next(e)
+    void scrub($).catch(() => undefined)
     if (await $.session.messages().then(l => l.length > 3, () => false)) await ease($)          // picked up again: light before the first answer reads all of it
     $.clock.every(60_000, () => { if (me && !me.working && (me.size ?? 0) > 60_000) void ease($) })
     return r
@@ -326,7 +332,16 @@ export const register: Register = on => {
     return r
   })
 
-  on('prompt.submit', async ($, e, next) => {
+  on('prompt.submit', async ($, e, go) => {
+    const was = midway(), m0 = await mine($), told = m0.told, toldOf = m0.toldOf, warned = [...m0.warned]
+    /** Something beneath may refuse the message. Then no turn begins, and Claude never saw what went along with it. */
+    const undo = async () => {
+      if (was) return
+      await abandon($)
+      m0.working = false; m0.told = told; m0.toldOf = toldOf; m0.warned = warned; known.seen = -1
+      await save($, m0, await $.clock.now()).catch(() => undefined)
+    }
+    const next = async (x: typeof e) => { let r: Awaited<ReturnType<typeof go>>; try { r = await go(x) } catch (err) { await undo(); throw err } if (r && 'drop' in r) await undo(); return r }
     const wish = e.origin?.kind === 'task-notification' ? '' : wished(e.text)
     if (!wish && (e.text.trim() || e.origin?.kind === 'task-notification')) {
       if ((await mine($)).apart) return next(e)
@@ -383,18 +398,18 @@ export const register: Register = on => {
     return t === r.text ? r : { text: t.trim() ? t : null }
   })
 
-  on('classic.PreToolUse', ($, e, next) => (e.tool !== TOOL && meddles(e) ? { deny: 'Only the person answers there, by clicking in the Projects app. If you need an answer, ask them here.' } : next(e)))
+  on('classic.PreToolUse', async ($, e, next) => (e.tool !== TOOL && meddles(e as unknown as Record<string, unknown>, await $.session.cwd(), await user($), await shared($)) ? { deny: 'Only the person answers there, by clicking in the Projects app. If you need an answer, ask them here.' } : next(e)))
   on('classic.PreToolUse', { tool: 'Bash' }, async ($, e, next) => {
     running.set(e.command, { at: await $.clock.now(), cwd: await $.session.cwd() })
     const d = danger(e.command)
     if (!d) return next(e)
     const m = await mine($)
     if (m.apart) return next(e)
-    const now = await $.clock.now(), home = await user($), cwd = await $.session.cwd(), at = !d.dir ? cwd : d.dir.startsWith('~') ? home + d.dir.slice(1) : d.dir.startsWith('/') ? d.dir : `${cwd}/${d.dir}`
+    const now = await $.clock.now(), home = await user($), cwd = await $.session.cwd(), at = full(d.dir ?? '.', cwd, home)
     const git = (...a: string[]) => $.process.run(['git', '-C', at, ...a], { timeoutMs: 5000 }).then(r => (r.exitCode === 0 ? r.stdout : ''), () => '')
-    const top = (await git('rev-parse', '--show-toplevel')).trim(), theirs = !top ? [] : (await others($, m, now)).map(b => ({ b, f: Object.entries(b.files).filter(([p, t]) => inside(p, top) && now - t < 3 * HOUR && !(m.files[p]! > t)).map(([p]) => p) })).filter(x => x.f.length > 0)
+    const top = slashes((await git('rev-parse', '--show-toplevel')).trim()), theirs = !top ? [] : (await others($, m, now)).map(b => ({ b, f: Object.entries(b.files).map(([p, t]) => [slashes(p), t] as const).filter(([p, t]) => inside(p, top) && touches(d, p, at, home) && now - t < 3 * HOUR && !(m.files[p]! > t)).map(([p]) => p) })).filter(x => x.f.length > 0)
     if (theirs.length === 0) return next(e)
-    const open = new Set((await git('status', '--porcelain', '--', ...theirs.flatMap(x => x.f).slice(0, 60))).split('\n').map(s => s.slice(3).replace(/^"|"$/g, '')).filter(Boolean).map(p => `${top}/${p}`)), hit = theirs.map(x => ({ ...x, f: x.f.filter(p => open.has(p)) })).filter(x => x.f.length > 0), key = d.kind + hit.flatMap(x => x.f).join()
+    const named = theirs.flatMap(x => x.f), still = new Set(dirty(await git('--literal-pathspecs', 'status', '--porcelain', '-z', '--untracked-files=all', ...(named.length > 60 ? [] : ['--', ...named]))).map(p => `${top}/${p}`.normalize('NFC'))), hit = theirs.map(x => ({ ...x, f: x.f.filter(p => still.has(p.normalize('NFC'))) })).filter(x => x.f.length > 0), key = d.kind + hit.flatMap(x => x.f).join()
     if (hit.length === 0 || m.warned.includes(key)) return next(e)
     m.warned.push(key)
     const t = await titles($), who = hit.map(x => `"${t[x.b.chat] ?? (x.b.about || 'another chat')}": ${x.f.slice(0, 6).map(p => p.slice(top.length + 1)).join(', ')}`).join('; ')
@@ -412,7 +427,7 @@ export const register: Register = on => {
     } else {
       add.push(...await shell($, m, i.command ?? '', now))
       const o = e.tool_response as { stdout?: string; stderr?: string; interrupted?: boolean; backgroundTaskId?: string } | undefined
-      if (o && !o.backgroundTaskId) { const s = outcome(`${o.stdout ?? ''}\n${o.stderr ?? ''}`.slice(-20_000)); m.runs.push({ cmd: B.short(i.command ?? '', 400), at: now, ok: !o.interrupted && !s.bad, tail: s.tail }) }
+      if (o && !o.backgroundTaskId) { const s = outcome(i.command ?? '', `${o.stdout ?? ''}\n${o.stderr ?? ''}`.slice(-20_000)); m.runs.push(await noted($, i.command ?? '', { at: now, ok: !o.interrupted && !s.bad, tail: s.tail, ...(s.weak ? { weak: s.weak } : {}) })) }
       if (now - known.saved > 60_000) await save($, m, now)
     }
     const said = await glance($, m, now)
@@ -420,7 +435,7 @@ export const register: Register = on => {
     return add.length === 0 ? r : { ...r, additionalContext: [...(r.additionalContext ?? []), ...add] }
   })
   on('classic.PostToolUseFailure', async ($, e, next) => {
-    if (e.tool_name === 'Bash' && !(await mine($)).apart) { const m = await mine($), c = String((e.tool_input as { command?: string })?.command ?? ''), now = await $.clock.now(); await shell($, m, c, now); m.runs.push({ cmd: B.short(c, 400), at: now, ok: false, tail: outcome(String(e.error ?? '')).tail }) }
+    if (e.tool_name === 'Bash' && !(await mine($)).apart) { const m = await mine($), c = String((e.tool_input as { command?: string })?.command ?? ''), now = await $.clock.now(); await shell($, m, c, now); m.runs.push(await noted($, c, { at: now, ok: false, tail: outcome(c, String(e.error ?? '')).tail })) }
     return next(e)
   })
 

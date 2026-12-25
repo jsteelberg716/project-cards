@@ -6,14 +6,16 @@ import { everywhere, size, words } from '../hooks/pane'
 
 const HOME = '/home/a', DIR = HOME + '/.claude/project-cards', APP = HOME + '/shop', BOARD = DIR + '/boards/shop.json'
 const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAAAA'          // the head of a picture, 800 by 600
+/** On Windows the engine hands a path over as C:\\home\\a. */
+const at0 = (p: string) => p.replace(/\\/g, '/').replace(/^[A-Za-z]:/, '')
 /** A computer in memory: files with versions, one project folder, one chat. */
 function world(on: On, files: Record<string, string>) {
   const v: Record<string, number> = {}, set = (p: string, t: string) => { files[p] = t; v[p] = (v[p] ?? 1) + 1; return v[p]! }
-  on('fs.read', (_, e) => { const t = files[e.path]; return t === undefined ? { deny: 'not there' } : { value: e.as === 'bytes' ? { base64: t, size: t.length } : t } } )
-  on('fs.stat', (_, e) => (files[e.path] === undefined ? { deny: 'not there' } : { value: { kind: 'file', size: 900, mtimeMs: 1, version: v[e.path] ?? 1 } }) as never)
-  on('fs.exists', (_, e) => ({ value: files[e.path] !== undefined }))
+  on('fs.read', (_, e) => { const t = files[at0(e.path)]; return t === undefined ? { deny: 'not there' } : { value: e.as === 'bytes' ? { base64: t, size: t.length } : t } } )
+  on('fs.stat', (_, e) => (files[at0(e.path)] === undefined ? { deny: 'not there' } : { value: { kind: 'file', size: 900, mtimeMs: 1, version: v[at0(e.path)] ?? 1 } }) as never)
+  on('fs.exists', (_, e) => ({ value: files[at0(e.path)] !== undefined }))
   on('fs.list', () => ({ value: [] }))
-  on('fs.write', (_, e) => (e.ifVersion !== undefined && e.ifVersion !== (files[e.path] === undefined ? 0 : v[e.path] ?? 1) ? { value: { isSet: false, version: v[e.path] ?? 1 } } : { value: { isSet: true, version: set(e.path, e.text) } }) as never)
+  on('fs.write', (_, e) => { const p = at0(e.path); return (e.ifVersion !== undefined && e.ifVersion !== (files[p] === undefined ? 0 : v[p] ?? 1) ? { value: { isSet: false, version: v[p] ?? 1 } } : { value: { isSet: true, version: set(p, e.text) } }) as never })
   on('env.get', (_, e) => ({ value: e.name === 'HOME' ? HOME : undefined }))
   on('session.id', () => ({ value: 'chat-1' }))
   on('session.cwd', () => ({ value: APP }))

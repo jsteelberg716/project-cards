@@ -7,6 +7,7 @@ import { save } from './chats'
 import type { Me } from './chats'
 import { json, shared, text, user } from './files'
 import { closing, pick, plain, veil, words as parted } from './recall'
+import { hide } from './secret'
 
 /** What was said in one turn: the person's words, first and while Claude worked, and the reply it ended with. at 0: before this was written down. */
 export type Turn = { at: number; you: string[]; claude: string }
@@ -178,7 +179,7 @@ export function steps(l: readonly Pick<SessionMessage, 'role' | 'text' | 'toolUs
   const from = l.findLastIndex(m => m.role === 'user' && !!clean(m.text) && !CARRIED.test(m.text)), o: string[] = []
   for (const m of l.slice(from + 1)) for (const u of m.toolUses) {
     const i = u.input as { description?: string; command?: string; file_path?: string; notebook_path?: string; query?: string; prompt?: string }, f = i.file_path ?? i.notebook_path ?? '', bad = u.isError ? ' (failed)' : ''
-    const s = u.tool === 'Bash' ? cut(plain(i.description || (i.command ?? '').split('\n')[0]!), 140) + bad : /^(Edit|Write|MultiEdit|NotebookEdit)$/.test(u.tool) ? `Changed ${B.base(f)}${bad}` : /^(Agent|Task)$/.test(u.tool) ? `Helper: ${cut(plain(i.description ?? i.prompt ?? ''), 140)}` : u.tool === 'WebSearch' ? `Searched the web: ${cut(plain(i.query ?? ''), 120)}` : ''
+    const s = u.tool === 'Bash' ? cut(plain(hide(i.description || (i.command ?? '').split('\n')[0]!)), 140) + bad : /^(Edit|Write|MultiEdit|NotebookEdit)$/.test(u.tool) ? `Changed ${B.base(f)}${bad}` : /^(Agent|Task)$/.test(u.tool) ? `Helper: ${cut(plain(i.description ?? i.prompt ?? ''), 140)}` : u.tool === 'WebSearch' ? `Searched the web: ${cut(plain(i.query ?? ''), 120)}` : ''
     if (s && s !== o[o.length - 1]) o.push(s)
   }
   let left = 3000
@@ -293,6 +294,8 @@ async function history($: Engine, m: Me): Promise<Turn[]> {
 
 /** A turn begins with these words, or with none: something else woke Claude. */
 export function begin(at: number, words: string): void { also = []; asks = false; open = { at, you: words ? [clean(words)].filter(Boolean) : [], claude: '' } }
+/** The words this turn was to begin with never went in: there is no turn. */
+export async function abandon($: Engine): Promise<void> { open = undefined; given = armed = asks = false; also = []; await rise($) }
 /** Whether a turn runs: words that come now were said while Claude works. */
 export const midway = () => open !== undefined
 /** What the person added while Claude worked. It comes twice, as they wrote it and as Claude is told it. */
@@ -310,7 +313,7 @@ export function stopped(tasks: readonly { id: string; type: string; status: stri
   const l = tasks.filter(t => t.status === 'running' || t.status === 'pending')
   waits = l.some(t => !(t.type === 'shell' && servers.has(t.id)))
   for (const t of l) servers.add(t.id)
-  runs = l.slice(0, 12).map(t => `${t.id} (${t.type}): ${cut(plain(t.description || t.command || ''), 160)}`)
+  runs = l.slice(0, 12).map(t => `${t.id} (${t.type}): ${cut(plain(hide(t.description || t.command || '')), 160)}`)
 }
 /** The turn is over: what was said is written down. asked: whether Claude was asked at all. */
 export async function end($: Engine, m: Me, answer: string, aborted: boolean, asked: boolean): Promise<void> {
@@ -415,7 +418,7 @@ export async function hand($: Engine, m: Me, all: readonly SessionMessage[], tri
   }
   if (l.length === 0) return { skip: 'nothing was said yet' }
   const files = Object.entries(m.files).sort((a, b) => b[1] - a[1]).map(([f]) => (f.startsWith(m.root + '/') ? f.slice(m.root.length + 1) : f))
-  await $.fs.write(`${dir}/page.md`, page({ turns: l, summary: (await text($, `${dir}/summary.md`)) ?? '', since: here.summary ? here.turns.length : l.filter(t => t.at > (m.sum ?? now)).length, steps: await Promise.all(steps(messages).map(s => safe($, s))), tasks: tasks(messages), runs, files, folder: dir, log: (await $.session.info().catch(() => undefined))?.transcriptPath ?? 'not kept' }))
+  await $.fs.write(`${dir}/page.md`, page({ turns: l, summary: (await text($, `${dir}/summary.md`)) ?? '', since: here.summary ? here.turns.length : l.filter(t => t.at > (m.sum ?? now)).length, steps: await Promise.all(steps(messages).map(s => safe($, s))), tasks: await Promise.all(tasks(messages).map(s => safe($, s))), runs: await Promise.all(runs.map(s => safe($, s))), files, folder: dir, log: (await $.session.info().catch(() => undefined))?.transcriptPath ?? 'not kept' }))
   m.page = `${dir}/page.md`; m.lit = [...(m.lit ?? []), now].slice(-40)
   await save($, m, now)
   return { messages: inside ? all.slice(from) : [{ role: 'user', text: NOTE, toolUses: [] }] }

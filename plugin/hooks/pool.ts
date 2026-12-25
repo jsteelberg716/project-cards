@@ -6,6 +6,7 @@ import type { EngineInterface as Engine } from 'claude-code'
 import type { Part } from './board'
 import * as B from './board'
 import { change, inside, json, map, text } from './files'
+import { secret } from './secret'
 
 /** when: words of a request it fits, a few to a phrase. needs: pieces that come along, put into the folder `at` if it names one. swap: the name in its files that becomes the app's own. used: where it went. */
 export type About = { when?: string[]; needs?: string[]; at?: string; swap?: string; look?: string; kind?: string; used?: { project: string; name: string; into: string; at: number }[] }
@@ -27,18 +28,23 @@ export function fits(parts: Part[], is: Record<string, About>, said: string): Pa
 
 /** What must not go into a piece for every app: a key, or the name of the project it came from. */
 export function leftover(source: string, project: string): string | undefined {
-  if (/\beyJ[\w-]{20,}\.[\w-]{20,}|\bsk[-_][\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|\bservice_role\b.{0,20}['"][\w.-]{30,}/.test(source)) return 'a key'
+  if (secret(source)) return 'a key or a password'
   const n = project.replace(/[^\p{L}\p{N}]/gu, '')
   return n.length > 3 && new RegExp(`${n}`, 'i').test(source.replace(/[ _-]/g, '')) ? `the name ${project}` : undefined
+}
+/** Whether Claude's own filter for keys finds one. It takes only so much at a time. A text it can't look through counts as one that holds a key. */
+async function masked($: Engine, s: string): Promise<boolean> {
+  for (let i = 0; i < s.length; i += 90_000) { const t = s.slice(i, i + 90_500); if ((await $.session.redact(t).catch(() => undefined)) !== t) return true }
+  return false
 }
 /** Keeps clean copies of the files, so the piece stays as it is when the project moves on. Answers where they are, or what is wrong. */
 export async function store($: Engine, dir: string, id: string, project: string, files: string[], a: About): Promise<string[] | string> {
   const names = files.map(B.base)
   if (new Set(names).size < names.length) return 'Two of the files have the same name.'
-  for (const f of files) { const s = await text($, f), w = s === undefined ? 'something that is no text' : leftover(s, project); if (w) return `${B.base(f)} still holds ${w}. A piece for every app has none of that: colors, type and names come from outside. Make a clean copy, then keep that one.` }
+  for (const f of files) { const s = await text($, f), w = s === undefined ? 'something that is no text' : leftover(s, project) ?? (await masked($, s) ? 'what looks like a key or a password' : undefined); if (w) return `${B.base(f)} still holds ${w}. A piece for every app has none of that: colors, type and names come from outside. Make a clean copy, then keep that one.` }
   const o: string[] = []
   for (const f of files) { const to = `${dir}/pool/${id}/${B.base(f)}`; if (f !== to) await $.fs.copy(f, to); o.push(to) }
-  await change($, dir + '/pool/about.json', parse, x => { x.is[id] = { ...x.is[id], ...a }; return id })
+  if ((await change($, dir + '/pool/about.json', parse, x => { x.is[id] = { ...x.is[id], ...a }; return id })) === undefined) return `It was not kept: ${dir}/pool/about.json could not be written. Tell the person.`
   return o
 }
 
