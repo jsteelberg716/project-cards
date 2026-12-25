@@ -30,10 +30,11 @@ In the Claude app: **+**, then Plugins, then Add marketplace, type `jsteelberg71
 
 **For Mac.**
 1. Download [Projects.dmg](https://github.com/jsteelberg716/project-cards/releases/latest/download/Projects.dmg), open it and drag Projects into Applications.
-1. macOS says it can't check the app, because it isn't registered with Apple yet. Click Done, then open System Settings, Privacy & Security, scroll down to Projects and click Open Anyway. That's only the first time.
+1. macOS says it can't check the app, because it isn't registered with Apple yet. Click Done, then open System Settings, Privacy & Security, scroll down to Projects and click Open Anyway. That's once for each version.
 2. Open it. It asks for one switch, Accessibility, because it has to see where Claude's window and buttons are, and press them for you. If some of your projects lie in Documents or on the Desktop, macOS asks once more whether it may look there.
 3. It finds your projects by itself, from your own chats. Leave out what you don't want, and that's it.
 
+A newer version later: drag it over the old one. macOS then asks for Open Anyway and the switch once more. If Projects is already on under Accessibility, that counts for the older version: click its name there, press −, and turn it on anew.
 The app can put the part inside Claude in for you, so there is no need for both steps.
 ## What changes
 
