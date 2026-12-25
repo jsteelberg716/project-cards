@@ -1,0 +1,9 @@
+name: A wish
+description: Something you'd like it to do
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like, and when would you use it?
+    validations:
+      required: true

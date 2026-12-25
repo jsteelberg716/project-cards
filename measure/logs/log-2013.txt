@@ -1,0 +1,493 @@
+Harbor log 2013, written by the harbor master
+
+03 Jan 18:40  Maren, roof tiles, 105 tons, wind N 2, water at the gauge 2.23 m. Skipper complained about the light at the mole.
+03 Jan 08:42  Marigold, empty barrels, 164 tons, wind SW 3, water at the gauge 1.78 m. Berthed at the inner quay without trouble.
+04 Jan 09:19  Juniper, salt cod, 61 tons, wind S 3, water at the gauge 2.70 m. Nothing further.
+04 Jan 22:38  Ora Lee, empty barrels, 97 tons, wind NW 6, water at the gauge 4.08 m. Took on water, 4 tons.
+04 Jan 07:44  Juniper, slate, 104 tons, wind N 2, water at the gauge 0.93 m. Paid the harbor fee in cash.
+05 Jan 05:40  Halcyon, rope and canvas, 6 tons, wind W 4, water at the gauge 4.63 m. Papers in order.
+06 Jan 19:05  Sea Holly, coal, 114 tons, wind NW 6, water at the gauge 3.50 m. Skipper complained about the light at the mole.
+06 Jan 10:06  Northern Lass, diesel, 165 tons, wind calm, water at the gauge 0.60 m. Cargo checked, two crates short.
+07 Jan 16:31  Tamsin, apples, 62 tons, wind SW 3, water at the gauge 2.55 m. Asked for the pilot for the next morning.
+07 Jan 15:45  Calloway, rope and canvas, 103 tons, wind S 3, water at the gauge 2.39 m. Berthed at the inner quay without trouble.
+08 Jan 10:57  Tamsin, engine parts, 33 tons, wind SW 5, water at the gauge 5.08 m. Engine warm, stayed the night.
+09 Jan 13:35  Calloway, timber, 133 tons, wind SE 5, water at the gauge 3.40 m. Paid the harbor fee in cash.
+09 Jan 09:59  Wayfarer, apples, 15 tons, wind W 4, water at the gauge 1.78 m. Waited outside for an hour until the ferry had left.
+10 Jan 22:14  Juniper, fertilizer, 48 tons, wind NNW 5, water at the gauge 3.74 m. Fenders replaced by the yard.
+11 Jan 21:12  Kestrel, diesel, 8 tons, wind S 3, water at the gauge 4.93 m. Paint peeling at the bow, told the skipper.
+12 Jan 22:03  Birgit, bricks, 54 tons, wind S 3, water at the gauge 1.38 m. Took on water, 4 tons.
+13 Jan 04:52  Tamsin, flour, 64 tons, wind SW 3, water at the gauge 2.68 m. Moved to the outer quay to make room.
+14 Jan 20:06  Juniper, coal, 138 tons, wind NE 3, water at the gauge 1.59 m. Net caught in the screw, diver sent for.
+15 Jan 08:09  Stella Vane, empty barrels, 52 tons, wind E 4, water at the gauge 2.79 m. Engine warm, stayed the night.
+16 Jan 11:20  Pelican, roof tiles, 159 tons, wind N 2, water at the gauge 4.53 m. Took on water, 4 tons.
+17 Jan 13:21  Marigold, apples, 30 tons, wind S 3, water at the gauge 0.84 m. Papers in order.
+18 Jan 13:13  Ora Lee, ice, 11 tons, wind W 7 with squalls, water at the gauge 1.44 m. Waited outside for an hour until the ferry had left.
+18 Jan 09:49  Kestrel, apples, 161 tons, wind NE 3, water at the gauge 4.49 m. Cargo checked, two crates short.
+18 Jan 05:09  Ora Lee, timber, 74 tons, wind SE 5, water at the gauge 3.00 m. Fenders replaced by the yard.
+19 Jan 21:08  Wayfarer, post and parcels, 30 tons, wind S 3, water at the gauge 2.79 m. Paid the harbor fee in cash.
+20 Jan 13:16  Calloway, diesel, 21 tons, wind calm, water at the gauge 3.64 m. Asked for the pilot for the next morning.
+21 Jan 16:01  Sea Holly, coal, 116 tons, wind NNW 5, water at the gauge 1.76 m. Paid the harbor fee in cash.
+21 Jan 10:21  Maren, coal, 56 tons, wind W 7 with squalls, water at the gauge 1.49 m. Cargo checked, two crates short.
+22 Jan 06:04  Pelican, empty barrels, 162 tons, wind SE 5, water at the gauge 3.87 m. Waited outside for an hour until the ferry had left.
+22 Jan 05:08  Pelican, timber, 141 tons, wind S 3, water at the gauge 4.14 m. Waited outside for an hour until the ferry had left.
+23 Jan 04:19  Old Hugh, bricks, 73 tons, wind SW 5, water at the gauge 0.80 m. Left again on the evening tide.
+23 Jan 22:02  Stella Vane, post and parcels, 109 tons, wind S 3, water at the gauge 0.61 m. Berthed at the inner quay without trouble.
+23 Jan 15:55  Halcyon, post and parcels, 140 tons, wind SE 5, water at the gauge 2.12 m. Fenders replaced by the yard.
+23 Jan 05:37  Juniper, rope and canvas, 23 tons, wind NNW 5, water at the gauge 2.79 m. Net caught in the screw, diver sent for.
+23 Jan 19:17  Maren, engine parts, 82 tons, wind SW 5, water at the gauge 3.04 m. Skipper complained about the light at the mole.
+23 Jan 20:11  Halcyon, fertilizer, 8 tons, wind W 4, water at the gauge 0.97 m. Moved to the outer quay to make room.
+24 Jan 14:14  Calloway, coal, 87 tons, wind NW 6, water at the gauge 1.09 m. Paid the harbor fee in cash.
+25 Jan 22:01  Maren, roof tiles, 20 tons, wind W 7 with squalls, water at the gauge 3.54 m. Skipper complained about the light at the mole.
+25 Jan 07:35  Old Hugh, salt cod, 170 tons, wind SE 5, water at the gauge 5.30 m. Paint peeling at the bow, told the skipper.
+26 Jan 17:28  Maren, nets, 149 tons, wind NNW 5, water at the gauge 4.63 m. Papers in order.
+27 Jan 09:56  Halcyon, diesel, 50 tons, wind NW 6, water at the gauge 0.96 m. Cargo checked, two crates short.
+28 Jan 05:50  Old Hugh, salt cod, 50 tons, wind NNW 5, water at the gauge 5.47 m. Paint peeling at the bow, told the skipper.
+29 Jan 14:13  Northern Lass, diesel, 111 tons, wind N 2, water at the gauge 2.43 m. Waited outside for an hour until the ferry had left.
+29 Jan 10:03  Northern Lass, ice, 35 tons, wind SW 3, water at the gauge 3.42 m. Two hands went ashore for stores.
+30 Jan 13:29  Northern Lass, nets, 149 tons, wind SE 5, water at the gauge 5.48 m. Skipper complained about the light at the mole.
+31 Jan 15:12  Stella Vane, flour, 93 tons, wind SE 5, water at the gauge 1.45 m. Waited outside for an hour until the ferry had left.
+01 Feb 07:58  Tamsin, coal, 156 tons, wind SW 5, water at the gauge 3.52 m. Asked for the pilot for the next morning.
+02 Feb 22:52  Pelican, roof tiles, 8 tons, wind W 7 with squalls, water at the gauge 0.96 m. Paid the harbor fee in cash.
+03 Feb 11:00  Birgit, diesel, 162 tons, wind NE 3, water at the gauge 2.52 m. Paid the harbor fee in cash.
+03 Feb 10:41  Birgit, post and parcels, 138 tons, wind S 3, water at the gauge 0.78 m. Cargo checked, two crates short.
+04 Feb 18:40  Birgit, diesel, 118 tons, wind calm, water at the gauge 2.39 m. Berthed at the inner quay without trouble.
+05 Feb 22:10  Halcyon, apples, 106 tons, wind S 3, water at the gauge 2.72 m. Net caught in the screw, diver sent for.
+05 Feb 14:14  Stella Vane, post and parcels, 44 tons, wind NNW 5, water at the gauge 2.58 m. Net caught in the screw, diver sent for.
+05 Feb 21:48  Calloway, post and parcels, 101 tons, wind E 4, water at the gauge 0.57 m. Asked for the pilot for the next morning.
+06 Feb 06:41  Kestrel, coal, 142 tons, wind SW 3, water at the gauge 2.99 m. Took on water, 4 tons.
+07 Feb 15:22  Calloway, post and parcels, 165 tons, wind SW 5, water at the gauge 2.18 m. Cargo checked, two crates short.
+07 Feb 10:53  Marigold, empty barrels, 83 tons, wind SW 3, water at the gauge 1.60 m. Moved to the outer quay to make room.
+08 Feb 06:31  Wayfarer, salt cod, 149 tons, wind SW 3, water at the gauge 4.02 m. Cargo checked, two crates short.
+08 Feb 19:41  Sea Holly, ice, 65 tons, wind SE 5, water at the gauge 1.83 m. Nothing further.
+09 Feb 20:42  Wayfarer, engine parts, 154 tons, wind SW 5, water at the gauge 4.73 m. Engine warm, stayed the night.
+10 Feb 06:54  Kestrel, rope and canvas, 73 tons, wind NE 3, water at the gauge 3.70 m. Two hands went ashore for stores.
+10 Feb 12:15  Wayfarer, nets, 179 tons, wind E 4, water at the gauge 4.33 m. Engine warm, stayed the night.
+10 Feb 15:08  Ora Lee, engine parts, 116 tons, wind W 4, water at the gauge 1.22 m. Moved to the outer quay to make room.
+11 Feb 12:24  Tamsin, diesel, 60 tons, wind calm, water at the gauge 0.40 m. Asked for the pilot for the next morning.
+12 Feb 17:54  Two Brothers, rope and canvas, 110 tons, wind NW 6, water at the gauge 4.87 m. Paint peeling at the bow, told the skipper.
+13 Feb 05:26  Birgit, slate, 150 tons, wind NNW 5, water at the gauge 2.77 m. Papers in order.
+14 Feb 07:53  Marigold, empty barrels, 95 tons, wind N 2, water at the gauge 4.87 m. Moved to the outer quay to make room.
+15 Feb 18:41  Juniper, slate, 146 tons, wind calm, water at the gauge 2.01 m. Paid the harbor fee in cash.
+16 Feb 04:43  Sea Holly, ice, 32 tons, wind W 7 with squalls, water at the gauge 3.40 m. Asked for the pilot for the next morning.
+17 Feb 18:02  Pelican, bricks, 86 tons, wind N 2, water at the gauge 2.80 m. Fenders replaced by the yard.
+18 Feb 04:01  Sea Holly, timber, 134 tons, wind NE 3, water at the gauge 5.24 m. Left again on the evening tide.
+19 Feb 09:15  Sea Holly, rope and canvas, 135 tons, wind NW 6, water at the gauge 1.38 m. Fenders replaced by the yard.
+20 Feb 15:25  Sea Holly, slate, 124 tons, wind SE 5, water at the gauge 2.61 m. Engine warm, stayed the night.
+21 Feb 18:35  Kestrel, coal, 24 tons, wind N 2, water at the gauge 1.98 m. Asked for the pilot for the next morning.
+22 Feb 18:08  Pelican, fertilizer, 178 tons, wind S 3, water at the gauge 1.90 m. Paid the harbor fee in cash.
+22 Feb 17:53  Marigold, post and parcels, 178 tons, wind calm, water at the gauge 2.11 m. Net caught in the screw, diver sent for.
+23 Feb 09:21  Marigold, slate, 104 tons, wind SW 5, water at the gauge 3.09 m. Asked for the pilot for the next morning.
+23 Feb 17:07  Stella Vane, empty barrels, 70 tons, wind SW 3, water at the gauge 2.69 m. Left again on the evening tide.
+23 Feb 07:24  Wayfarer, slate, 78 tons, wind NE 3, water at the gauge 5.38 m. Two hands went ashore for stores.
+24 Feb 09:07  Two Brothers, fertilizer, 22 tons, wind SW 5, water at the gauge 1.12 m. Moved to the outer quay to make room.
+25 Feb 09:39  Old Hugh, ice, 53 tons, wind NW 6, water at the gauge 2.77 m. Nothing further.
+25 Feb 16:09  Wayfarer, post and parcels, 25 tons, wind N 2, water at the gauge 3.88 m. Engine warm, stayed the night.
+26 Feb 07:19  Pelican, rope and canvas, 109 tons, wind E 4, water at the gauge 2.23 m. Skipper complained about the light at the mole.
+27 Feb 08:28  Wayfarer, flour, 40 tons, wind NNW 5, water at the gauge 3.46 m. Took on water, 4 tons.
+27 Feb 21:48  Wayfarer, post and parcels, 39 tons, wind W 4, water at the gauge 1.99 m. Skipper complained about the light at the mole.
+27 Feb 15:46  Sea Holly, engine parts, 33 tons, wind NNW 5, water at the gauge 1.12 m. Nothing further.
+27 Feb 12:52  Wayfarer, salt cod, 20 tons, wind SE 5, water at the gauge 4.33 m. Paint peeling at the bow, told the skipper.
+28 Feb 20:03  Juniper, fertilizer, 62 tons, wind SW 5, water at the gauge 3.94 m. Moved to the outer quay to make room.
+28 Feb 16:09  Northern Lass, bricks, 42 tons, wind SW 5, water at the gauge 2.46 m. Two hands went ashore for stores.
+28 Feb 12:40  Pelican, flour, 176 tons, wind SW 5, water at the gauge 0.92 m. Cargo checked, two crates short.
+28 Feb 07:45  Sea Holly, apples, 56 tons, wind NW 6, water at the gauge 2.55 m. Net caught in the screw, diver sent for.
+28 Feb 04:55  Halcyon, salt cod, 135 tons, wind NE 3, water at the gauge 4.06 m. Fenders replaced by the yard.
+01 Mar 12:30  Juniper, ice, 44 tons, wind SW 5, water at the gauge 2.93 m. Cargo checked, two crates short.
+02 Mar 07:55  Ora Lee, timber, 157 tons, wind N 2, water at the gauge 4.06 m. Engine warm, stayed the night.
+03 Mar 09:06  Kestrel, timber, 106 tons, wind SE 5, water at the gauge 3.40 m. Took on water, 4 tons.
+04 Mar 11:00  Stella Vane, apples, 155 tons, wind SE 5, water at the gauge 2.89 m. Asked for the pilot for the next morning.
+04 Mar 20:33  Birgit, engine parts, 132 tons, wind S 3, water at the gauge 4.48 m. Paint peeling at the bow, told the skipper.
+05 Mar 16:11  Birgit, rope and canvas, 119 tons, wind N 2, water at the gauge 1.14 m. Waited outside for an hour until the ferry had left.
+06 Mar 11:58  Halcyon, slate, 153 tons, wind SE 5, water at the gauge 2.53 m. Paid the harbor fee in cash.
+06 Mar 21:09  Juniper, empty barrels, 71 tons, wind NW 6, water at the gauge 0.50 m. Waited outside for an hour until the ferry had left.
+07 Mar 15:05  Stella Vane, bricks, 106 tons, wind W 7 with squalls, water at the gauge 3.86 m. Asked for the pilot for the next morning.
+08 Mar 08:06  Two Brothers, bricks, 94 tons, wind SW 3, water at the gauge 4.86 m. Moved to the outer quay to make room.
+08 Mar 04:28  Northern Lass, rope and canvas, 150 tons, wind E 4, water at the gauge 0.52 m. Berthed at the inner quay without trouble.
+09 Mar 12:39  Halcyon, post and parcels, 125 tons, wind NE 3, water at the gauge 4.84 m. Fenders replaced by the yard.
+10 Mar 22:10  Pelican, rope and canvas, 130 tons, wind NW 6, water at the gauge 3.38 m. Papers in order.
+10 Mar 04:28  Northern Lass, roof tiles, 81 tons, wind SE 5, water at the gauge 5.41 m. Waited outside for an hour until the ferry had left.
+11 Mar 15:40  Sea Holly, slate, 60 tons, wind W 4, water at the gauge 2.87 m. Skipper complained about the light at the mole.
+11 Mar 09:17  Calloway, nets, 75 tons, wind S 3, water at the gauge 4.59 m. Berthed at the inner quay without trouble.
+11 Mar 04:29  Calloway, post and parcels, 126 tons, wind E 4, water at the gauge 2.34 m. Paid the harbor fee in cash.
+12 Mar 18:55  Tamsin, diesel, 22 tons, wind S 3, water at the gauge 2.15 m. Nothing further.
+12 Mar 10:53  Ora Lee, apples, 125 tons, wind E 4, water at the gauge 3.95 m. Took on water, 4 tons.
+12 Mar 07:48  Tamsin, rope and canvas, 139 tons, wind W 4, water at the gauge 2.66 m. Paint peeling at the bow, told the skipper.
+12 Mar 14:13  Birgit, apples, 103 tons, wind SW 5, water at the gauge 0.93 m. Berthed at the inner quay without trouble.
+13 Mar 14:52  Halcyon, engine parts, 174 tons, wind SW 5, water at the gauge 4.05 m. Left again on the evening tide.
+13 Mar 05:45  Tamsin, empty barrels, 173 tons, wind SW 5, water at the gauge 4.16 m. Engine warm, stayed the night.
+14 Mar 09:48  Tamsin, engine parts, 165 tons, wind S 3, water at the gauge 2.73 m. Moved to the outer quay to make room.
+14 Mar 15:58  Marigold, apples, 82 tons, wind S 3, water at the gauge 4.07 m. Left again on the evening tide.
+14 Mar 19:22  Halcyon, empty barrels, 134 tons, wind calm, water at the gauge 0.41 m. Cargo checked, two crates short.
+14 Mar 21:58  Old Hugh, coal, 89 tons, wind calm, water at the gauge 4.00 m. Asked for the pilot for the next morning.
+15 Mar 20:49  Ora Lee, nets, 90 tons, wind calm, water at the gauge 2.49 m. Berthed at the inner quay without trouble.
+15 Mar 15:11  Stella Vane, coal, 160 tons, wind N 2, water at the gauge 4.99 m. Net caught in the screw, diver sent for.
+16 Mar 17:13  Halcyon, ice, 147 tons, wind S 3, water at the gauge 4.56 m. Engine warm, stayed the night.
+17 Mar 21:15  Sea Holly, engine parts, 66 tons, wind W 4, water at the gauge 4.23 m. Cargo checked, two crates short.
+17 Mar 05:54  Two Brothers, timber, 65 tons, wind E 4, water at the gauge 1.89 m. Paint peeling at the bow, told the skipper.
+18 Mar 11:16  Birgit, engine parts, 31 tons, wind N 2, water at the gauge 0.63 m. Paid the harbor fee in cash.
+18 Mar 06:04  Maren, flour, 65 tons, wind calm, water at the gauge 1.03 m. Asked for the pilot for the next morning.
+19 Mar 15:52  Birgit, apples, 24 tons, wind W 7 with squalls, water at the gauge 5.25 m. Skipper complained about the light at the mole.
+19 Mar 14:50  Halcyon, nets, 53 tons, wind W 4, water at the gauge 5.14 m. Paint peeling at the bow, told the skipper.
+20 Mar 15:31  Calloway, roof tiles, 150 tons, wind W 7 with squalls, water at the gauge 4.01 m. Fenders replaced by the yard.
+20 Mar 17:05  Kestrel, bricks, 11 tons, wind W 7 with squalls, water at the gauge 4.79 m. Left again on the evening tide.
+20 Mar 10:09  Two Brothers, post and parcels, 75 tons, wind NNW 5, water at the gauge 1.13 m. Paint peeling at the bow, told the skipper.
+21 Mar 09:58  Northern Lass, bricks, 93 tons, wind S 3, water at the gauge 5.44 m. Nothing further.
+22 Mar 05:51  Old Hugh, empty barrels, 118 tons, wind NW 6, water at the gauge 4.13 m. Took on water, 4 tons.
+22 Mar 21:59  Wayfarer, engine parts, 135 tons, wind SW 3, water at the gauge 4.87 m. Skipper complained about the light at the mole.
+23 Mar 16:45  Calloway, apples, 119 tons, wind W 4, water at the gauge 0.61 m. Asked for the pilot for the next morning.
+24 Mar 08:54  Sea Holly, apples, 178 tons, wind E 4, water at the gauge 4.17 m. Net caught in the screw, diver sent for.
+24 Mar 05:49  Old Hugh, empty barrels, 122 tons, wind SE 5, water at the gauge 0.41 m. Papers in order.
+24 Mar 06:54  Northern Lass, flour, 77 tons, wind S 3, water at the gauge 3.11 m. Cargo checked, two crates short.
+25 Mar 21:48  Old Hugh, bricks, 116 tons, wind calm, water at the gauge 4.99 m. Two hands went ashore for stores.
+25 Mar 08:53  Pelican, salt cod, 13 tons, wind NW 6, water at the gauge 3.51 m. Left again on the evening tide.
+26 Mar 11:14  Wayfarer, salt cod, 162 tons, wind W 4, water at the gauge 0.40 m. Moved to the outer quay to make room.
+27 Mar 10:52  Birgit, fertilizer, 54 tons, wind NW 6, water at the gauge 1.10 m. Moved to the outer quay to make room.
+27 Mar 09:25  Sea Holly, fertilizer, 22 tons, wind SW 3, water at the gauge 4.82 m. Net caught in the screw, diver sent for.
+28 Mar 06:50  Kestrel, bricks, 108 tons, wind N 2, water at the gauge 2.89 m. Net caught in the screw, diver sent for.
+29 Mar 04:58  Marigold, timber, 101 tons, wind SW 5, water at the gauge 1.84 m. Cargo checked, two crates short.
+30 Mar 10:34  Pelican, fertilizer, 96 tons, wind NE 3, water at the gauge 1.64 m. Fenders replaced by the yard.
+30 Mar 08:17  Wayfarer, fertilizer, 76 tons, wind N 2, water at the gauge 1.39 m. Waited outside for an hour until the ferry had left.
+31 Mar 17:46  Calloway, rope and canvas, 115 tons, wind S 3, water at the gauge 4.48 m. Asked for the pilot for the next morning.
+01 Apr 16:17  Kestrel, slate, 54 tons, wind calm, water at the gauge 1.82 m. Took on water, 4 tons.
+02 Apr 10:41  Calloway, ice, 149 tons, wind E 4, water at the gauge 0.65 m. Engine warm, stayed the night.
+03 Apr 19:19  Ora Lee, post and parcels, 128 tons, wind S 3, water at the gauge 2.28 m. Asked for the pilot for the next morning.
+04 Apr 09:08  Wayfarer, flour, 99 tons, wind S 3, water at the gauge 1.64 m. Papers in order.
+04 Apr 22:24  Ora Lee, fertilizer, 52 tons, wind SW 5, water at the gauge 3.30 m. Cargo checked, two crates short.
+05 Apr 09:32  Northern Lass, roof tiles, 133 tons, wind SW 5, water at the gauge 4.00 m. Asked for the pilot for the next morning.
+06 Apr 11:06  Tamsin, apples, 19 tons, wind SE 5, water at the gauge 4.37 m. Took on water, 4 tons.
+07 Apr 07:20  Calloway, engine parts, 43 tons, wind calm, water at the gauge 4.43 m. Berthed at the inner quay without trouble.
+07 Apr 17:34  Old Hugh, ice, 17 tons, wind S 3, water at the gauge 4.21 m. Net caught in the screw, diver sent for.
+08 Apr 04:48  Calloway, apples, 177 tons, wind NNW 5, water at the gauge 4.71 m. Asked for the pilot for the next morning.
+09 Apr 18:05  Sea Holly, slate, 158 tons, wind W 7 with squalls, water at the gauge 3.08 m. Net caught in the screw, diver sent for.
+10 Apr 19:20  Kestrel, bricks, 46 tons, wind E 4, water at the gauge 2.37 m. Moved to the outer quay to make room.
+11 Apr 19:01  Ora Lee, post and parcels, 124 tons, wind E 4, water at the gauge 2.73 m. Waited outside for an hour until the ferry had left.
+12 Apr 19:46  Ora Lee, flour, 179 tons, wind N 2, water at the gauge 3.69 m. Berthed at the inner quay without trouble.
+13 Apr 16:26  Kestrel, coal, 112 tons, wind E 4, water at the gauge 1.18 m. Left again on the evening tide.
+14 Apr 17:42  Halcyon, roof tiles, 128 tons, wind NE 3, water at the gauge 2.74 m. Papers in order.
+14 Apr 10:20  Tamsin, diesel, 52 tons, wind N 2, water at the gauge 3.55 m. Engine warm, stayed the night.
+15 Apr 08:28  Birgit, engine parts, 169 tons, wind NW 6, water at the gauge 4.61 m. Waited outside for an hour until the ferry had left.
+16 Apr 19:51  Pelican, coal, 47 tons, wind SW 5, water at the gauge 3.26 m. Left again on the evening tide.
+17 Apr 09:59  Wayfarer, slate, 87 tons, wind E 4, water at the gauge 1.72 m. Papers in order.
+18 Apr 17:08  Halcyon, timber, 142 tons, wind calm, water at the gauge 3.58 m. Left again on the evening tide.
+19 Apr 13:01  Juniper, fertilizer, 23 tons, wind W 7 with squalls, water at the gauge 2.84 m. Took on water, 4 tons.
+19 Apr 17:12  Marigold, roof tiles, 33 tons, wind calm, water at the gauge 1.67 m. Took on water, 4 tons.
+19 Apr 19:41  Wayfarer, post and parcels, 43 tons, wind SW 5, water at the gauge 2.45 m. Two hands went ashore for stores.
+20 Apr 10:28  Sea Holly, post and parcels, 55 tons, wind SE 5, water at the gauge 2.76 m. Two hands went ashore for stores.
+21 Apr 16:28  Sea Holly, apples, 158 tons, wind S 3, water at the gauge 1.69 m. Fenders replaced by the yard.
+21 Apr 17:44  Pelican, roof tiles, 166 tons, wind NNW 5, water at the gauge 5.54 m. Waited outside for an hour until the ferry had left.
+22 Apr 08:59  Maren, timber, 147 tons, wind calm, water at the gauge 4.39 m. Engine warm, stayed the night.
+23 Apr 12:29  Old Hugh, apples, 39 tons, wind S 3, water at the gauge 4.21 m. Engine warm, stayed the night.
+23 Apr 20:49  Maren, rope and canvas, 106 tons, wind NW 6, water at the gauge 3.09 m. Asked for the pilot for the next morning.
+23 Apr 19:03  Birgit, engine parts, 151 tons, wind NW 6, water at the gauge 4.19 m. Net caught in the screw, diver sent for.
+23 Apr 21:17  Kestrel, slate, 171 tons, wind S 3, water at the gauge 3.91 m. Paint peeling at the bow, told the skipper.
+24 Apr 13:22  Sea Holly, salt cod, 47 tons, wind NNW 5, water at the gauge 5.50 m. Paid the harbor fee in cash.
+25 Apr 09:28  Wayfarer, nets, 107 tons, wind NW 6, water at the gauge 1.92 m. Took on water, 4 tons.
+26 Apr 13:25  Ora Lee, empty barrels, 38 tons, wind calm, water at the gauge 2.33 m. Paid the harbor fee in cash.
+26 Apr 16:00  Kestrel, slate, 59 tons, wind SW 5, water at the gauge 4.10 m. Fenders replaced by the yard.
+27 Apr 16:59  Two Brothers, engine parts, 145 tons, wind E 4, water at the gauge 1.69 m. Two hands went ashore for stores.
+27 Apr 18:31  Maren, empty barrels, 118 tons, wind SE 5, water at the gauge 3.88 m. Took on water, 4 tons.
+28 Apr 17:53  Halcyon, diesel, 56 tons, wind NE 3, water at the gauge 1.11 m. Left again on the evening tide.
+29 Apr 19:29  Halcyon, bricks, 64 tons, wind N 2, water at the gauge 0.57 m. Fenders replaced by the yard.
+30 Apr 17:29  Birgit, coal, 112 tons, wind E 4, water at the gauge 1.98 m. Engine warm, stayed the night.
+30 Apr 06:29  Northern Lass, ice, 172 tons, wind NE 3, water at the gauge 2.00 m. Engine warm, stayed the night.
+30 Apr 13:12  Calloway, slate, 34 tons, wind SW 3, water at the gauge 1.60 m. Fenders replaced by the yard.
+30 Apr 10:05  Wayfarer, timber, 149 tons, wind N 2, water at the gauge 2.90 m. Cargo checked, two crates short.
+30 Apr 20:40  Ora Lee, empty barrels, 102 tons, wind SW 5, water at the gauge 5.53 m. Nothing further.
+01 May 06:42  Pelican, coal, 38 tons, wind SW 3, water at the gauge 4.06 m. Left again on the evening tide.
+02 May 04:09  Stella Vane, flour, 16 tons, wind calm, water at the gauge 1.38 m. Left again on the evening tide.
+03 May 06:25  Tamsin, rope and canvas, 140 tons, wind NE 3, water at the gauge 4.34 m. Left again on the evening tide.
+04 May 06:19  Juniper, fertilizer, 83 tons, wind calm, water at the gauge 0.44 m. Paint peeling at the bow, told the skipper.
+05 May 19:54  Tamsin, nets, 136 tons, wind W 7 with squalls, water at the gauge 1.39 m. Berthed at the inner quay without trouble.
+06 May 19:18  Ora Lee, ice, 39 tons, wind S 3, water at the gauge 2.52 m. Moved to the outer quay to make room.
+07 May 15:51  Old Hugh, timber, 41 tons, wind S 3, water at the gauge 4.88 m. Moved to the outer quay to make room.
+07 May 22:33  Pelican, empty barrels, 45 tons, wind N 2, water at the gauge 5.35 m. Fenders replaced by the yard.
+08 May 14:08  Wayfarer, bricks, 21 tons, wind SW 3, water at the gauge 5.51 m. Two hands went ashore for stores.
+08 May 15:44  Maren, apples, 80 tons, wind NNW 5, water at the gauge 4.80 m. Skipper complained about the light at the mole.
+08 May 15:50  Sea Holly, empty barrels, 178 tons, wind NW 6, water at the gauge 1.76 m. Paint peeling at the bow, told the skipper.
+09 May 05:05  Wayfarer, slate, 110 tons, wind N 2, water at the gauge 3.86 m. Asked for the pilot for the next morning.
+10 May 07:11  Maren, salt cod, 163 tons, wind calm, water at the gauge 2.68 m. Skipper complained about the light at the mole.
+11 May 08:14  Kestrel, engine parts, 22 tons, wind calm, water at the gauge 5.10 m. Moved to the outer quay to make room.
+11 May 19:06  Stella Vane, apples, 90 tons, wind NNW 5, water at the gauge 4.38 m. Papers in order.
+11 May 12:57  Ora Lee, apples, 75 tons, wind SW 5, water at the gauge 2.42 m. Moved to the outer quay to make room.
+12 May 15:55  Sea Holly, salt cod, 44 tons, wind SW 5, water at the gauge 3.14 m. Berthed at the inner quay without trouble.
+12 May 07:36  Halcyon, rope and canvas, 109 tons, wind S 3, water at the gauge 1.04 m. Berthed at the inner quay without trouble.
+13 May 05:34  Marigold, post and parcels, 29 tons, wind NW 6, water at the gauge 4.83 m. Left again on the evening tide.
+14 May 05:01  Marigold, bricks, 44 tons, wind S 3, water at the gauge 3.05 m. Skipper complained about the light at the mole.
+15 May 19:17  Juniper, flour, 39 tons, wind E 4, water at the gauge 4.73 m. Fenders replaced by the yard.
+16 May 20:42  Sea Holly, post and parcels, 153 tons, wind W 4, water at the gauge 4.88 m. Nothing further.
+17 May 10:47  Pelican, fertilizer, 7 tons, wind W 7 with squalls, water at the gauge 4.87 m. Fenders replaced by the yard.
+18 May 06:47  Marigold, flour, 7 tons, wind SW 5, water at the gauge 4.16 m. Skipper complained about the light at the mole.
+18 May 10:39  Birgit, bricks, 121 tons, wind calm, water at the gauge 2.84 m. Paint peeling at the bow, told the skipper.
+19 May 19:32  Halcyon, rope and canvas, 104 tons, wind NW 6, water at the gauge 5.25 m. Berthed at the inner quay without trouble.
+19 May 07:54  Pelican, fertilizer, 27 tons, wind SE 5, water at the gauge 2.20 m. Moved to the outer quay to make room.
+19 May 10:17  Northern Lass, flour, 79 tons, wind NW 6, water at the gauge 3.30 m. Fenders replaced by the yard.
+20 May 13:55  Pelican, slate, 125 tons, wind SW 5, water at the gauge 3.41 m. Two hands went ashore for stores.
+20 May 18:08  Birgit, rope and canvas, 60 tons, wind N 2, water at the gauge 4.85 m. Engine warm, stayed the night.
+21 May 21:41  Tamsin, salt cod, 86 tons, wind W 7 with squalls, water at the gauge 1.49 m. Papers in order.
+21 May 06:36  Juniper, coal, 127 tons, wind SW 5, water at the gauge 0.71 m. Moved to the outer quay to make room.
+21 May 18:28  Stella Vane, post and parcels, 167 tons, wind NNW 5, water at the gauge 1.99 m. Two hands went ashore for stores.
+22 May 04:20  Maren, empty barrels, 135 tons, wind S 3, water at the gauge 3.63 m. Skipper complained about the light at the mole.
+22 May 08:07  Marigold, post and parcels, 8 tons, wind NW 6, water at the gauge 1.61 m. Net caught in the screw, diver sent for.
+23 May 22:39  Kestrel, roof tiles, 119 tons, wind SE 5, water at the gauge 2.50 m. Took on water, 4 tons.
+24 May 06:59  Ora Lee, flour, 67 tons, wind SE 5, water at the gauge 2.88 m. Papers in order.
+24 May 04:13  Juniper, coal, 165 tons, wind N 2, water at the gauge 0.51 m. Left again on the evening tide.
+25 May 08:11  Pelican, roof tiles, 35 tons, wind calm, water at the gauge 2.81 m. Paint peeling at the bow, told the skipper.
+26 May 05:45  Old Hugh, fertilizer, 162 tons, wind calm, water at the gauge 5.56 m. Paid the harbor fee in cash.
+27 May 07:38  Calloway, slate, 43 tons, wind SW 5, water at the gauge 0.48 m. Took on water, 4 tons.
+28 May 05:09  Sea Holly, coal, 110 tons, wind calm, water at the gauge 2.87 m. Moved to the outer quay to make room.
+28 May 09:59  Ora Lee, flour, 51 tons, wind NNW 5, water at the gauge 1.22 m. Papers in order.
+28 May 12:24  Pelican, slate, 99 tons, wind calm, water at the gauge 5.06 m. Paint peeling at the bow, told the skipper.
+29 May 18:14  Birgit, ice, 147 tons, wind NW 6, water at the gauge 0.49 m. Two hands went ashore for stores.
+30 May 11:46  Northern Lass, nets, 171 tons, wind NNW 5, water at the gauge 5.40 m. Asked for the pilot for the next morning.
+31 May 13:21  Sea Holly, apples, 24 tons, wind NE 3, water at the gauge 2.99 m. Berthed at the inner quay without trouble.
+31 May 19:28  Halcyon, rope and canvas, 104 tons, wind E 4, water at the gauge 3.56 m. Waited outside for an hour until the ferry had left.
+31 May 20:12  Two Brothers, coal, 22 tons, wind W 4, water at the gauge 3.58 m. Skipper complained about the light at the mole.
+01 Jun 06:44  Halcyon, salt cod, 72 tons, wind W 4, water at the gauge 3.59 m. Waited outside for an hour until the ferry had left.
+01 Jun 12:06  Kestrel, diesel, 57 tons, wind SE 5, water at the gauge 0.68 m. Took on water, 4 tons.
+02 Jun 16:33  Old Hugh, empty barrels, 9 tons, wind SW 5, water at the gauge 1.16 m. Papers in order.
+02 Jun 06:41  Halcyon, timber, 129 tons, wind SE 5, water at the gauge 3.66 m. Fenders replaced by the yard.
+02 Jun 04:06  Marigold, coal, 69 tons, wind calm, water at the gauge 4.03 m. Waited outside for an hour until the ferry had left.
+03 Jun 17:29  Marigold, apples, 45 tons, wind NE 3, water at the gauge 4.48 m. Nothing further.
+03 Jun 06:11  Halcyon, post and parcels, 109 tons, wind W 7 with squalls, water at the gauge 1.85 m. Papers in order.
+04 Jun 21:10  Halcyon, bricks, 52 tons, wind NNW 5, water at the gauge 1.26 m. Berthed at the inner quay without trouble.
+05 Jun 07:26  Marigold, flour, 69 tons, wind SE 5, water at the gauge 0.61 m. Took on water, 4 tons.
+06 Jun 19:15  Wayfarer, salt cod, 57 tons, wind NNW 5, water at the gauge 0.55 m. Asked for the pilot for the next morning.
+07 Jun 20:18  Sea Holly, flour, 24 tons, wind NE 3, water at the gauge 5.55 m. Cargo checked, two crates short.
+07 Jun 14:49  Calloway, apples, 132 tons, wind W 4, water at the gauge 2.48 m. Berthed at the inner quay without trouble.
+08 Jun 06:11  Stella Vane, empty barrels, 145 tons, wind NW 6, water at the gauge 4.59 m. Nothing further.
+09 Jun 19:34  Calloway, fertilizer, 36 tons, wind calm, water at the gauge 4.21 m. Waited outside for an hour until the ferry had left.
+10 Jun 13:35  Ora Lee, salt cod, 173 tons, wind SW 3, water at the gauge 1.42 m. Two hands went ashore for stores.
+11 Jun 17:37  Pelican, slate, 28 tons, wind SW 5, water at the gauge 3.77 m. Papers in order.
+11 Jun 21:40  Pelican, bricks, 41 tons, wind SW 3, water at the gauge 5.59 m. Left again on the evening tide.
+12 Jun 13:18  Maren, post and parcels, 124 tons, wind NE 3, water at the gauge 4.83 m. Net caught in the screw, diver sent for.
+12 Jun 10:58  Birgit, ice, 72 tons, wind NE 3, water at the gauge 4.46 m. Berthed at the inner quay without trouble.
+12 Jun 07:12  Tamsin, timber, 9 tons, wind N 2, water at the gauge 2.69 m. Moved to the outer quay to make room.
+12 Jun 07:36  Birgit, nets, 63 tons, wind SW 5, water at the gauge 4.86 m. Two hands went ashore for stores.
+13 Jun 07:36  Stella Vane, post and parcels, 9 tons, wind calm, water at the gauge 5.06 m. Paint peeling at the bow, told the skipper.
+14 Jun 15:26  Northern Lass, slate, 65 tons, wind NE 3, water at the gauge 3.63 m. Took on water, 4 tons.
+14 Jun 17:44  Tamsin, timber, 19 tons, wind W 7 with squalls, water at the gauge 4.23 m. Moved to the outer quay to make room.
+15 Jun 05:43  Old Hugh, empty barrels, 80 tons, wind NW 6, water at the gauge 1.29 m. Engine warm, stayed the night.
+16 Jun 19:18  Kestrel, engine parts, 160 tons, wind W 4, water at the gauge 2.29 m. Skipper complained about the light at the mole.
+17 Jun 21:54  Maren, apples, 54 tons, wind SW 3, water at the gauge 4.99 m. Berthed at the inner quay without trouble.
+18 Jun 20:10  Marigold, roof tiles, 112 tons, wind SW 3, water at the gauge 0.77 m. Net caught in the screw, diver sent for.
+18 Jun 20:13  Ora Lee, diesel, 163 tons, wind S 3, water at the gauge 1.51 m. Paid the harbor fee in cash.
+19 Jun 17:02  Calloway, timber, 44 tons, wind S 3, water at the gauge 4.06 m. Fenders replaced by the yard.
+20 Jun 13:07  Northern Lass, timber, 109 tons, wind SW 5, water at the gauge 3.07 m. Two hands went ashore for stores.
+20 Jun 14:39  Halcyon, apples, 134 tons, wind SW 3, water at the gauge 2.39 m. Cargo checked, two crates short.
+21 Jun 11:58  Birgit, flour, 143 tons, wind SE 5, water at the gauge 5.08 m. Cargo checked, two crates short.
+21 Jun 06:07  Birgit, engine parts, 90 tons, wind NW 6, water at the gauge 3.53 m. Fenders replaced by the yard.
+22 Jun 19:46  Kestrel, fertilizer, 11 tons, wind N 2, water at the gauge 3.77 m. Paint peeling at the bow, told the skipper.
+22 Jun 12:21  Sea Holly, engine parts, 86 tons, wind NW 6, water at the gauge 4.26 m. Paint peeling at the bow, told the skipper.
+22 Jun 14:44  Ora Lee, engine parts, 14 tons, wind S 3, water at the gauge 1.11 m. Paid the harbor fee in cash.
+22 Jun 20:36  Halcyon, flour, 84 tons, wind N 2, water at the gauge 1.10 m. Waited outside for an hour until the ferry had left.
+22 Jun 10:52  Maren, salt cod, 55 tons, wind NE 3, water at the gauge 4.95 m. Paid the harbor fee in cash.
+23 Jun 14:49  Calloway, bricks, 51 tons, wind NE 3, water at the gauge 1.93 m. Engine warm, stayed the night.
+23 Jun 06:03  Marigold, ice, 68 tons, wind SW 3, water at the gauge 3.08 m. Took on water, 4 tons.
+24 Jun 15:00  Stella Vane, diesel, 56 tons, wind calm, water at the gauge 4.71 m. Took on water, 4 tons.
+24 Jun 18:11  Sea Holly, timber, 93 tons, wind N 2, water at the gauge 4.64 m. Cargo checked, two crates short.
+25 Jun 20:39  Maren, flour, 96 tons, wind N 2, water at the gauge 4.89 m. Papers in order.
+26 Jun 22:34  Stella Vane, salt cod, 86 tons, wind NE 3, water at the gauge 1.56 m. Fenders replaced by the yard.
+27 Jun 09:37  Sea Holly, post and parcels, 74 tons, wind W 4, water at the gauge 0.67 m. Fenders replaced by the yard.
+27 Jun 08:02  Wayfarer, engine parts, 113 tons, wind NNW 5, water at the gauge 3.30 m. Fenders replaced by the yard.
+28 Jun 16:00  Calloway, roof tiles, 179 tons, wind SW 3, water at the gauge 5.11 m. Waited outside for an hour until the ferry had left.
+29 Jun 17:23  Wayfarer, apples, 33 tons, wind E 4, water at the gauge 4.00 m. Asked for the pilot for the next morning.
+29 Jun 18:49  Sea Holly, post and parcels, 67 tons, wind calm, water at the gauge 4.20 m. Paint peeling at the bow, told the skipper.
+30 Jun 10:15  Halcyon, slate, 107 tons, wind S 3, water at the gauge 2.88 m. Waited outside for an hour until the ferry had left.
+01 Jul 08:28  Juniper, diesel, 169 tons, wind SE 5, water at the gauge 3.76 m. Papers in order.
+01 Jul 08:41  Ora Lee, flour, 80 tons, wind N 2, water at the gauge 0.88 m. Paint peeling at the bow, told the skipper.
+02 Jul 21:46  Calloway, coal, 22 tons, wind SW 3, water at the gauge 0.56 m. Papers in order.
+03 Jul 16:22  Calloway, diesel, 137 tons, wind W 7 with squalls, water at the gauge 0.81 m. Took on water, 4 tons.
+04 Jul 08:36  Maren, salt cod, 97 tons, wind S 3, water at the gauge 2.18 m. Took on water, 4 tons.
+05 Jul 13:12  Stella Vane, slate, 151 tons, wind N 2, water at the gauge 2.09 m. Papers in order.
+06 Jul 21:26  Tamsin, rope and canvas, 163 tons, wind E 4, water at the gauge 0.81 m. Fenders replaced by the yard.
+06 Jul 05:30  Wayfarer, roof tiles, 141 tons, wind calm, water at the gauge 2.14 m. Two hands went ashore for stores.
+06 Jul 17:39  Tamsin, roof tiles, 12 tons, wind S 3, water at the gauge 2.68 m. Moved to the outer quay to make room.
+07 Jul 22:53  Maren, diesel, 76 tons, wind N 2, water at the gauge 3.51 m. Left again on the evening tide.
+08 Jul 06:25  Tamsin, rope and canvas, 149 tons, wind W 4, water at the gauge 1.87 m. Fenders replaced by the yard.
+09 Jul 09:03  Calloway, coal, 110 tons, wind SW 3, water at the gauge 0.66 m. Left again on the evening tide.
+09 Jul 19:24  Halcyon, diesel, 45 tons, wind SW 5, water at the gauge 1.02 m. Berthed at the inner quay without trouble.
+09 Jul 06:26  Wayfarer, engine parts, 135 tons, wind E 4, water at the gauge 3.45 m. Berthed at the inner quay without trouble.
+10 Jul 08:31  Wayfarer, fertilizer, 111 tons, wind calm, water at the gauge 4.57 m. Waited outside for an hour until the ferry had left.
+11 Jul 07:03  Stella Vane, slate, 67 tons, wind SW 3, water at the gauge 1.17 m. Paid the harbor fee in cash.
+11 Jul 18:33  Halcyon, fertilizer, 33 tons, wind SW 5, water at the gauge 4.72 m. Net caught in the screw, diver sent for.
+11 Jul 07:18  Birgit, rope and canvas, 8 tons, wind N 2, water at the gauge 1.40 m. Papers in order.
+11 Jul 11:25  Wayfarer, nets, 11 tons, wind NNW 5, water at the gauge 3.61 m. Moved to the outer quay to make room.
+12 Jul 20:59  Ora Lee, diesel, 39 tons, wind calm, water at the gauge 2.37 m. Cargo checked, two crates short.
+13 Jul 19:45  Ora Lee, nets, 107 tons, wind calm, water at the gauge 3.41 m. Left again on the evening tide.
+14 Jul 09:05  Tamsin, engine parts, 9 tons, wind S 3, water at the gauge 0.95 m. Nothing further.
+15 Jul 08:35  Kestrel, timber, 41 tons, wind calm, water at the gauge 1.26 m. Waited outside for an hour until the ferry had left.
+16 Jul 05:02  Northern Lass, rope and canvas, 177 tons, wind NNW 5, water at the gauge 3.50 m. Waited outside for an hour until the ferry had left.
+17 Jul 11:28  Juniper, empty barrels, 98 tons, wind calm, water at the gauge 1.14 m. Papers in order.
+18 Jul 08:11  Birgit, post and parcels, 86 tons, wind SW 3, water at the gauge 3.28 m. Fenders replaced by the yard.
+19 Jul 11:45  Pelican, apples, 128 tons, wind NE 3, water at the gauge 3.95 m. Paint peeling at the bow, told the skipper.
+19 Jul 20:51  Northern Lass, fertilizer, 44 tons, wind NW 6, water at the gauge 0.60 m. Fenders replaced by the yard.
+19 Jul 19:55  Two Brothers, diesel, 105 tons, wind calm, water at the gauge 2.36 m. Net caught in the screw, diver sent for.
+19 Jul 14:32  Northern Lass, timber, 55 tons, wind E 4, water at the gauge 2.48 m. Asked for the pilot for the next morning.
+19 Jul 14:06  Kestrel, engine parts, 19 tons, wind SW 5, water at the gauge 0.67 m. Nothing further.
+20 Jul 17:28  Pelican, flour, 80 tons, wind S 3, water at the gauge 2.52 m. Asked for the pilot for the next morning.
+20 Jul 18:32  Halcyon, salt cod, 125 tons, wind E 4, water at the gauge 2.27 m. Papers in order.
+21 Jul 06:57  Old Hugh, post and parcels, 151 tons, wind NE 3, water at the gauge 2.96 m. Moved to the outer quay to make room.
+22 Jul 05:47  Old Hugh, fertilizer, 118 tons, wind N 2, water at the gauge 4.66 m. Cargo checked, two crates short.
+23 Jul 07:18  Juniper, nets, 102 tons, wind calm, water at the gauge 1.16 m. Paid the harbor fee in cash.
+23 Jul 06:57  Marigold, bricks, 68 tons, wind E 4, water at the gauge 4.32 m. Cargo checked, two crates short.
+24 Jul 12:52  Juniper, engine parts, 19 tons, wind calm, water at the gauge 4.87 m. Paint peeling at the bow, told the skipper.
+25 Jul 21:58  Ora Lee, post and parcels, 53 tons, wind calm, water at the gauge 3.62 m. Nothing further.
+25 Jul 10:00  Birgit, flour, 173 tons, wind SW 5, water at the gauge 4.65 m. Paid the harbor fee in cash.
+26 Jul 08:35  Two Brothers, fertilizer, 123 tons, wind SE 5, water at the gauge 2.69 m. Asked for the pilot for the next morning.
+27 Jul 10:22  Sea Holly, apples, 9 tons, wind calm, water at the gauge 4.84 m. Skipper complained about the light at the mole.
+27 Jul 10:04  Maren, slate, 58 tons, wind calm, water at the gauge 4.14 m. Engine warm, stayed the night.
+27 Jul 20:09  Two Brothers, coal, 49 tons, wind W 4, water at the gauge 4.04 m. Two hands went ashore for stores.
+27 Jul 05:40  Two Brothers, bricks, 166 tons, wind W 4, water at the gauge 1.91 m. Net caught in the screw, diver sent for.
+27 Jul 22:51  Stella Vane, ice, 8 tons, wind N 2, water at the gauge 3.01 m. Paid the harbor fee in cash.
+27 Jul 07:20  Northern Lass, rope and canvas, 81 tons, wind SW 5, water at the gauge 5.02 m. Two hands went ashore for stores.
+28 Jul 17:22  Pelican, flour, 99 tons, wind NNW 5, water at the gauge 5.58 m. Took on water, 4 tons.
+29 Jul 15:31  Stella Vane, engine parts, 137 tons, wind W 4, water at the gauge 4.13 m. Berthed at the inner quay without trouble.
+29 Jul 19:00  Kestrel, nets, 92 tons, wind NNW 5, water at the gauge 2.75 m. Engine warm, stayed the night.
+30 Jul 20:19  Maren, bricks, 152 tons, wind SW 3, water at the gauge 4.78 m. Two hands went ashore for stores.
+31 Jul 08:11  Northern Lass, flour, 99 tons, wind SW 5, water at the gauge 3.26 m. Took on water, 4 tons.
+31 Jul 08:52  Maren, fertilizer, 131 tons, wind S 3, water at the gauge 2.97 m. Waited outside for an hour until the ferry had left.
+01 Aug 07:59  Tamsin, empty barrels, 20 tons, wind S 3, water at the gauge 2.62 m. Nothing further.
+02 Aug 17:13  Old Hugh, empty barrels, 60 tons, wind S 3, water at the gauge 3.09 m. Asked for the pilot for the next morning.
+03 Aug 13:54  Northern Lass, salt cod, 38 tons, wind NE 3, water at the gauge 5.49 m. Paid the harbor fee in cash.
+04 Aug 11:37  Wayfarer, empty barrels, 138 tons, wind SW 5, water at the gauge 5.02 m. Fenders replaced by the yard.
+05 Aug 07:51  Maren, flour, 69 tons, wind W 7 with squalls, water at the gauge 0.63 m. Took on water, 4 tons.
+05 Aug 08:58  Halcyon, rope and canvas, 154 tons, wind calm, water at the gauge 4.26 m. Fenders replaced by the yard.
+05 Aug 13:08  Birgit, fertilizer, 159 tons, wind W 7 with squalls, water at the gauge 2.57 m. Fenders replaced by the yard.
+05 Aug 22:31  Pelican, diesel, 153 tons, wind S 3, water at the gauge 1.85 m. Fenders replaced by the yard.
+06 Aug 04:59  Ora Lee, ice, 17 tons, wind E 4, water at the gauge 2.91 m. Paid the harbor fee in cash.
+07 Aug 15:08  Marigold, flour, 88 tons, wind SW 3, water at the gauge 3.93 m. Nothing further.
+08 Aug 06:06  Ora Lee, salt cod, 64 tons, wind SW 5, water at the gauge 0.60 m. Papers in order.
+08 Aug 20:12  Pelican, rope and canvas, 75 tons, wind SE 5, water at the gauge 3.00 m. Skipper complained about the light at the mole.
+09 Aug 11:57  Marigold, ice, 89 tons, wind SW 3, water at the gauge 4.77 m. Net caught in the screw, diver sent for.
+10 Aug 05:30  Two Brothers, diesel, 89 tons, wind NNW 5, water at the gauge 3.45 m. Cargo checked, two crates short.
+11 Aug 11:44  Pelican, roof tiles, 58 tons, wind SW 3, water at the gauge 3.57 m. Took on water, 4 tons.
+12 Aug 10:11  Pelican, flour, 111 tons, wind S 3, water at the gauge 1.27 m. Engine warm, stayed the night.
+13 Aug 22:58  Juniper, post and parcels, 63 tons, wind SE 5, water at the gauge 0.87 m. Cargo checked, two crates short.
+14 Aug 12:16  Halcyon, rope and canvas, 55 tons, wind SW 5, water at the gauge 2.60 m. Net caught in the screw, diver sent for.
+14 Aug 06:32  Northern Lass, roof tiles, 106 tons, wind NE 3, water at the gauge 4.49 m. Waited outside for an hour until the ferry had left.
+15 Aug 21:26  Stella Vane, timber, 132 tons, wind SE 5, water at the gauge 0.42 m. Net caught in the screw, diver sent for.
+16 Aug 04:42  Sea Holly, empty barrels, 121 tons, wind N 2, water at the gauge 5.01 m. Nothing further.
+17 Aug 08:56  Northern Lass, fertilizer, 155 tons, wind SW 3, water at the gauge 0.78 m. Paid the harbor fee in cash.
+17 Aug 15:58  Ora Lee, post and parcels, 106 tons, wind W 4, water at the gauge 3.94 m. Berthed at the inner quay without trouble.
+18 Aug 12:54  Kestrel, rope and canvas, 108 tons, wind E 4, water at the gauge 1.04 m. Skipper complained about the light at the mole.
+19 Aug 20:27  Maren, roof tiles, 56 tons, wind calm, water at the gauge 1.27 m. Papers in order.
+19 Aug 17:08  Two Brothers, timber, 109 tons, wind SW 5, water at the gauge 3.50 m. Took on water, 4 tons.
+20 Aug 13:55  Tamsin, post and parcels, 137 tons, wind E 4, water at the gauge 1.53 m. Berthed at the inner quay without trouble.
+21 Aug 10:57  Stella Vane, rope and canvas, 122 tons, wind W 7 with squalls, water at the gauge 1.02 m. Net caught in the screw, diver sent for.
+22 Aug 12:51  Maren, empty barrels, 88 tons, wind SW 5, water at the gauge 4.48 m. Cargo checked, two crates short.
+22 Aug 07:15  Juniper, bricks, 144 tons, wind NW 6, water at the gauge 1.85 m. Left again on the evening tide.
+23 Aug 16:16  Stella Vane, flour, 48 tons, wind W 7 with squalls, water at the gauge 1.39 m. Cargo checked, two crates short.
+24 Aug 09:34  Two Brothers, coal, 26 tons, wind NNW 5, water at the gauge 1.40 m. Two hands went ashore for stores.
+24 Aug 10:31  Two Brothers, fertilizer, 7 tons, wind W 7 with squalls, water at the gauge 3.98 m. Skipper complained about the light at the mole.
+24 Aug 07:41  Juniper, fertilizer, 146 tons, wind SW 5, water at the gauge 1.22 m. Paid the harbor fee in cash.
+25 Aug 13:11  Ora Lee, post and parcels, 104 tons, wind SW 5, water at the gauge 3.68 m. Berthed at the inner quay without trouble.
+26 Aug 10:59  Old Hugh, engine parts, 48 tons, wind N 2, water at the gauge 2.90 m. Left again on the evening tide.
+27 Aug 21:17  Tamsin, coal, 36 tons, wind SE 5, water at the gauge 3.40 m. Skipper complained about the light at the mole.
+27 Aug 18:32  Birgit, engine parts, 157 tons, wind W 7 with squalls, water at the gauge 5.05 m. Fenders replaced by the yard.
+28 Aug 11:22  Kestrel, post and parcels, 107 tons, wind SW 3, water at the gauge 2.45 m. Berthed at the inner quay without trouble.
+28 Aug 08:46  Marigold, timber, 24 tons, wind SW 3, water at the gauge 0.57 m. Cargo checked, two crates short.
+29 Aug 08:27  Ora Lee, engine parts, 151 tons, wind SW 5, water at the gauge 0.53 m. Waited outside for an hour until the ferry had left.
+29 Aug 06:39  Juniper, diesel, 139 tons, wind N 2, water at the gauge 4.83 m. Papers in order.
+29 Aug 21:54  Juniper, slate, 26 tons, wind calm, water at the gauge 3.46 m. Engine warm, stayed the night.
+30 Aug 04:05  Maren, nets, 151 tons, wind E 4, water at the gauge 5.14 m. Net caught in the screw, diver sent for.
+30 Aug 20:24  Sea Holly, slate, 105 tons, wind SE 5, water at the gauge 5.31 m. Two hands went ashore for stores.
+31 Aug 11:55  Ora Lee, slate, 116 tons, wind SE 5, water at the gauge 5.27 m. Cargo checked, two crates short.
+01 Sep 21:09  Tamsin, rope and canvas, 8 tons, wind S 3, water at the gauge 1.76 m. Two hands went ashore for stores.
+01 Sep 19:20  Marigold, salt cod, 106 tons, wind S 3, water at the gauge 1.92 m. Took on water, 4 tons.
+02 Sep 05:35  Pelican, fertilizer, 136 tons, wind SW 3, water at the gauge 4.60 m. Skipper complained about the light at the mole.
+03 Sep 21:53  Ora Lee, timber, 101 tons, wind S 3, water at the gauge 4.55 m. Papers in order.
+04 Sep 12:19  Kestrel, coal, 47 tons, wind W 7 with squalls, water at the gauge 0.66 m. Waited outside for an hour until the ferry had left.
+05 Sep 06:20  Pelican, ice, 69 tons, wind calm, water at the gauge 0.60 m. Net caught in the screw, diver sent for.
+05 Sep 05:07  Calloway, empty barrels, 84 tons, wind SW 5, water at the gauge 1.96 m. Waited outside for an hour until the ferry had left.
+05 Sep 11:59  Marigold, ice, 92 tons, wind NNW 5, water at the gauge 1.33 m. Net caught in the screw, diver sent for.
+05 Sep 10:56  Marigold, roof tiles, 142 tons, wind NW 6, water at the gauge 5.05 m. Engine warm, stayed the night.
+06 Sep 22:31  Kestrel, roof tiles, 141 tons, wind W 4, water at the gauge 3.22 m. Paint peeling at the bow, told the skipper.
+06 Sep 21:07  Two Brothers, timber, 107 tons, wind NNW 5, water at the gauge 2.11 m. Paint peeling at the bow, told the skipper.
+06 Sep 22:40  Ora Lee, bricks, 102 tons, wind E 4, water at the gauge 3.55 m. Two hands went ashore for stores.
+07 Sep 12:02  Maren, engine parts, 12 tons, wind SW 5, water at the gauge 5.27 m. Paint peeling at the bow, told the skipper.
+08 Sep 09:46  Ora Lee, post and parcels, 7 tons, wind S 3, water at the gauge 1.88 m. Took on water, 4 tons.
+09 Sep 17:21  Marigold, fertilizer, 137 tons, wind W 7 with squalls, water at the gauge 5.53 m. Two hands went ashore for stores.
+10 Sep 05:44  Tamsin, flour, 77 tons, wind W 7 with squalls, water at the gauge 5.46 m. Berthed at the inner quay without trouble.
+11 Sep 13:50  Sea Holly, rope and canvas, 66 tons, wind E 4, water at the gauge 2.42 m. Fenders replaced by the yard.
+12 Sep 07:57  Juniper, engine parts, 90 tons, wind S 3, water at the gauge 0.97 m. Paid the harbor fee in cash.
+12 Sep 14:50  Marigold, ice, 163 tons, wind SW 5, water at the gauge 5.07 m. Paid the harbor fee in cash.
+13 Sep 14:58  Halcyon, ice, 68 tons, wind SW 3, water at the gauge 5.40 m. Paint peeling at the bow, told the skipper.
+14 Sep 21:21  Northern Lass, ice, 160 tons, wind NW 6, water at the gauge 4.92 m. Berthed at the inner quay without trouble.
+14 Sep 04:08  Tamsin, nets, 113 tons, wind S 3, water at the gauge 1.00 m. Waited outside for an hour until the ferry had left.
+14 Sep 22:11  Sea Holly, flour, 67 tons, wind N 2, water at the gauge 0.61 m. Net caught in the screw, diver sent for.
+14 Sep 22:00  Ora Lee, timber, 107 tons, wind SE 5, water at the gauge 3.39 m. Paid the harbor fee in cash.
+14 Sep 18:39  Northern Lass, salt cod, 124 tons, wind SW 5, water at the gauge 3.58 m. Fenders replaced by the yard.
+15 Sep 12:26  Halcyon, fertilizer, 108 tons, wind SE 5, water at the gauge 2.81 m. Moved to the outer quay to make room.
+16 Sep 05:55  Birgit, engine parts, 152 tons, wind E 4, water at the gauge 3.82 m. Nothing further.
+17 Sep 18:41  Calloway, flour, 51 tons, wind SE 5, water at the gauge 0.82 m. Left again on the evening tide.
+17 Sep 20:34  Pelican, engine parts, 59 tons, wind NW 6, water at the gauge 4.08 m. Berthed at the inner quay without trouble.
+17 Sep 14:31  Old Hugh, nets, 54 tons, wind calm, water at the gauge 4.31 m. Paint peeling at the bow, told the skipper.
+18 Sep 05:00  Northern Lass, roof tiles, 59 tons, wind W 7 with squalls, water at the gauge 5.17 m. Left again on the evening tide.
+19 Sep 20:04  Tamsin, nets, 54 tons, wind SW 3, water at the gauge 1.86 m. Nothing further.
+20 Sep 19:35  Old Hugh, roof tiles, 9 tons, wind calm, water at the gauge 2.87 m. Engine warm, stayed the night.
+20 Sep 19:40  Wayfarer, roof tiles, 76 tons, wind W 4, water at the gauge 1.26 m. Moved to the outer quay to make room.
+20 Sep 13:38  Halcyon, salt cod, 66 tons, wind W 4, water at the gauge 1.57 m. Nothing further.
+21 Sep 10:57  Calloway, rope and canvas, 178 tons, wind W 4, water at the gauge 2.22 m. Asked for the pilot for the next morning.
+22 Sep 07:39  Wayfarer, fertilizer, 127 tons, wind SW 5, water at the gauge 5.19 m. Berthed at the inner quay without trouble.
+22 Sep 15:39  Kestrel, roof tiles, 136 tons, wind NNW 5, water at the gauge 2.37 m. Waited outside for an hour until the ferry had left.
+23 Sep 04:57  Sea Holly, flour, 176 tons, wind SW 3, water at the gauge 3.02 m. Moved to the outer quay to make room.
+23 Sep 21:17  Maren, fertilizer, 73 tons, wind E 4, water at the gauge 3.39 m. Berthed at the inner quay without trouble.
+23 Sep 17:13  Maren, engine parts, 174 tons, wind W 4, water at the gauge 2.59 m. Cargo checked, two crates short.
+24 Sep 11:40  Two Brothers, rope and canvas, 40 tons, wind SW 5, water at the gauge 4.39 m. Fenders replaced by the yard.
+24 Sep 17:17  Sea Holly, nets, 79 tons, wind SW 3, water at the gauge 2.43 m. Fenders replaced by the yard.
+25 Sep 19:53  Two Brothers, salt cod, 114 tons, wind W 4, water at the gauge 1.46 m. Papers in order.
+26 Sep 07:09  Northern Lass, roof tiles, 10 tons, wind SW 3, water at the gauge 4.89 m. Left again on the evening tide.
+26 Sep 19:26  Marigold, timber, 42 tons, wind W 4, water at the gauge 5.48 m. Left again on the evening tide.
+27 Sep 12:03  Maren, coal, 124 tons, wind W 7 with squalls, water at the gauge 4.41 m. Engine warm, stayed the night.
+28 Sep 08:25  Kestrel, nets, 77 tons, wind calm, water at the gauge 1.13 m. Paint peeling at the bow, told the skipper.
+28 Sep 11:53  Halcyon, salt cod, 159 tons, wind N 2, water at the gauge 1.37 m. Two hands went ashore for stores.
+29 Sep 06:19  Ora Lee, ice, 121 tons, wind NNW 5, water at the gauge 5.47 m. Asked for the pilot for the next morning.
+29 Sep 22:46  Maren, coal, 102 tons, wind S 3, water at the gauge 4.04 m. Skipper complained about the light at the mole.
+29 Sep 18:36  Wayfarer, ice, 24 tons, wind W 7 with squalls, water at the gauge 1.27 m. Berthed at the inner quay without trouble.
+29 Sep 17:35  Stella Vane, ice, 157 tons, wind N 2, water at the gauge 4.26 m. Paint peeling at the bow, told the skipper.
+30 Sep 06:46  Birgit, fertilizer, 70 tons, wind NE 3, water at the gauge 5.52 m. Two hands went ashore for stores.
+01 Oct 17:04  Tamsin, bricks, 177 tons, wind NNW 5, water at the gauge 5.19 m. Paid the harbor fee in cash.
+02 Oct 14:32  Tamsin, rope and canvas, 167 tons, wind calm, water at the gauge 1.93 m. Papers in order.
+03 Oct 08:45  Maren, fertilizer, 65 tons, wind NNW 5, water at the gauge 4.28 m. Asked for the pilot for the next morning.
+04 Oct 09:18  Old Hugh, apples, 142 tons, wind S 3, water at the gauge 4.02 m. Papers in order.
+05 Oct 19:40  Stella Vane, fertilizer, 41 tons, wind calm, water at the gauge 3.31 m. Net caught in the screw, diver sent for.
+06 Oct 18:19  Old Hugh, salt cod, 45 tons, wind NNW 5, water at the gauge 1.22 m. Fenders replaced by the yard.
+07 Oct 15:15  Maren, empty barrels, 129 tons, wind SE 5, water at the gauge 1.33 m. Papers in order.
+08 Oct 18:08  Old Hugh, empty barrels, 49 tons, wind S 3, water at the gauge 5.01 m. Net caught in the screw, diver sent for.
+08 Oct 09:23  Ora Lee, roof tiles, 12 tons, wind W 4, water at the gauge 3.34 m. Asked for the pilot for the next morning.
+09 Oct 06:20  Marigold, ice, 31 tons, wind N 2, water at the gauge 1.85 m. Waited outside for an hour until the ferry had left.
+10 Oct 10:34  Wayfarer, coal, 161 tons, wind SE 5, water at the gauge 2.68 m. Waited outside for an hour until the ferry had left.
+10 Oct 05:57  Tamsin, rope and canvas, 32 tons, wind NNW 5, water at the gauge 5.04 m. Berthed at the inner quay without trouble.
+10 Oct 07:16  Sea Holly, flour, 150 tons, wind W 4, water at the gauge 5.17 m. Two hands went ashore for stores.
+10 Oct 20:01  Halcyon, flour, 110 tons, wind NNW 5, water at the gauge 2.78 m. Paid the harbor fee in cash.
+10 Oct 20:40  Two Brothers, diesel, 103 tons, wind W 7 with squalls, water at the gauge 3.96 m. Engine warm, stayed the night.
+11 Oct 14:56  Maren, salt cod, 29 tons, wind SE 5, water at the gauge 0.46 m. Engine warm, stayed the night.
+11 Oct 16:13  Pelican, timber, 110 tons, wind W 4, water at the gauge 3.32 m. Two hands went ashore for stores.
+11 Oct 17:56  Maren, fertilizer, 161 tons, wind NW 6, water at the gauge 4.14 m. Paint peeling at the bow, told the skipper.
+12 Oct 13:01  Calloway, apples, 46 tons, wind W 7 with squalls, water at the gauge 2.98 m. Papers in order.
+13 Oct 17:59  Ora Lee, ice, 153 tons, wind calm, water at the gauge 3.09 m. Took on water, 4 tons.
+13 Oct 22:16  Stella Vane, diesel, 100 tons, wind NE 3, water at the gauge 4.63 m. Paint peeling at the bow, told the skipper.
+14 Oct 20:33  Ora Lee, rope and canvas, 116 tons, wind S 3, water at the gauge 1.62 m. Nothing further.
+15 Oct 15:42  Maren, flour, 61 tons, wind NE 3, water at the gauge 5.56 m. Engine warm, stayed the night.
+16 Oct 14:16  Maren, diesel, 122 tons, wind NW 6, water at the gauge 4.84 m. Waited outside for an hour until the ferry had left.
+16 Oct 18:42  Ora Lee, rope and canvas, 153 tons, wind W 7 with squalls, water at the gauge 3.50 m. Took on water, 4 tons.
+17 Oct 19:48  Birgit, salt cod, 57 tons, wind NW 6, water at the gauge 2.02 m. Paint peeling at the bow, told the skipper.
+18 Oct 06:35  Kestrel, roof tiles, 80 tons, wind NE 3, water at the gauge 3.91 m. Engine warm, stayed the night.
+18 Oct 10:28  Tamsin, nets, 18 tons, wind NW 6, water at the gauge 3.37 m. Engine warm, stayed the night.
+19 Oct 17:08  Ora Lee, timber, 136 tons, wind N 2, water at the gauge 3.85 m. Engine warm, stayed the night.
+20 Oct 11:21  Wayfarer, diesel, 89 tons, wind NNW 5, water at the gauge 5.08 m. Took on water, 4 tons.
+21 Oct 15:42  Northern Lass, rope and canvas, 141 tons, wind NE 3, water at the gauge 2.00 m. Engine warm, stayed the night.
+21 Oct 04:03  Stella Vane, timber, 70 tons, wind W 7 with squalls, water at the gauge 2.22 m. Engine warm, stayed the night.
+21 Oct 12:17  Sea Holly, timber, 106 tons, wind NW 6, water at the gauge 2.09 m. Papers in order.
+22 Oct 17:30  Stella Vane, engine parts, 139 tons, wind SE 5, water at the gauge 5.04 m. Took on water, 4 tons.
+23 Oct 16:55  Northern Lass, timber, 41 tons, wind SW 5, water at the gauge 3.61 m. Paint peeling at the bow, told the skipper.
+24 Oct 22:36  Two Brothers, flour, 126 tons, wind NE 3, water at the gauge 3.28 m. Papers in order.
+25 Oct 15:04  Sea Holly, post and parcels, 102 tons, wind S 3, water at the gauge 4.04 m. Nothing further.
+26 Oct 21:07  Northern Lass, bricks, 173 tons, wind NE 3, water at the gauge 3.92 m. Engine warm, stayed the night.
+27 Oct 21:53  Juniper, engine parts, 100 tons, wind NE 3, water at the gauge 1.60 m. Cargo checked, two crates short.
+28 Oct 16:10  Kestrel, nets, 18 tons, wind SE 5, water at the gauge 1.51 m. Engine warm, stayed the night.
+29 Oct 09:43  Stella Vane, bricks, 84 tons, wind E 4, water at the gauge 2.64 m. Waited outside for an hour until the ferry had left.
+30 Oct 08:11  Birgit, ice, 31 tons, wind S 3, water at the gauge 1.12 m. Two hands went ashore for stores.
+31 Oct 05:52  Halcyon, ice, 162 tons, wind SW 3, water at the gauge 2.29 m. Skipper complained about the light at the mole.
+01 Nov 12:49  Two Brothers, diesel, 39 tons, wind S 3, water at the gauge 2.58 m. Moved to the outer quay to make room.
+01 Nov 19:14  Old Hugh, fertilizer, 113 tons, wind SE 5, water at the gauge 5.04 m. Berthed at the inner quay without trouble.

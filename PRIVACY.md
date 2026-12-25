@@ -1,0 +1,29 @@
+# Your data
+
+Short version: it stays on your computer.
+
+**What is kept, and where.** Everything is in `~/.claude/project-cards` on your own computer, as plain files you can read, change and delete:
+
+- the list of your projects and their folders
+- goals, ideas for later, rules, and pictures shown as proof
+- short notes from your chats: what was done, what is open, what you asked for. Anything that looks like a key or a password is taken out before a note is written
+- what was said in a chat that got very long, as text, one file for each day. Such a chat goes on with a few pages of notes, and Claude looks up the rest there. Keys and passwords are taken out here too
+- for a regular chat (the Chat side of the app): its name and one sentence of Claude's last answer, so the list can say where it stands
+- an answer you click in the app, for the moment it takes to reach its chat
+- which files a running chat changed, so another chat doesn't undo them
+
+Rules you want in every project are also written to `~/.claude/rules/projects.md`, where Claude Code looks for them.
+
+**What is read.** The Mac app reads the logs Claude Code keeps on your computer, the names of your chats, the file names in your project folders, and the buttons and titles in Claude's window. In an open chat it also reads the short headings Claude puts over each message, to list your own messages and go to the one you click. It notices clicks, so its parts move along when you drag that window, and while one of its pages is open it takes Return and Esc, so your words reach the right chat. None of that is written down. It never opens Claude's sign-in, and it takes no pictures of your screen. If a project has an iPhone app, its page shows the Simulator, and the last picture of it is kept so it is there at once the next time.
+
+**What is sent.** Nothing from the above, to nobody. There is no account, no counting and no ads. The Mac app makes these calls and no others:
+
+- once a day it asks GitHub whether there is a newer version
+- it shows your own sites and dev servers when you open them on a project's page
+- what you type in its small chat goes to Claude, through the Claude Code on your Mac and your own sign-in, like in any chat
+
+The plugin makes no calls at all. It runs `git status` and `git rev-parse` in your project to see whether two chats changed the same files. After a shell command it looks at the date of the files that command names, not into them.
+
+**How long.** Until you delete it. Settings, Remove takes the app off and asks what should happen to the notes. Without the app: delete the folder.
+
+Questions: open an issue in this repository.

@@ -1,0 +1,23 @@
+name: Something is off
+description: It looks wrong, does the wrong thing, or does nothing
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A picture helps. Leave out names of chats or projects you don't want to show.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [The Mac app, The part inside Claude, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Projects (in its Settings), Claude (menu Claude, About Claude) and macOS
+      placeholder: Projects 1.0, Claude 20.3155, macOS 26.4

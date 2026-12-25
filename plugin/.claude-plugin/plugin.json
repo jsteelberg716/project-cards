@@ -1,0 +1,16 @@
+{
+  "name": "projects",
+  "version": "1.0.0",
+  "description": "One board for each project that all its chats share: goals with proof, a later list, memory, parts that work, and lighter chats.",
+  "license": "MIT",
+  "keywords": [
+    "goals",
+    "memory",
+    "projects",
+    "tokens"
+  ],
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Jack Steelberg"
+  }
+}
