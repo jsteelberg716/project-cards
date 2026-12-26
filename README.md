@@ -3,7 +3,6 @@
 **Your projects, where Claude's list of chats used to be.**
 
 **[Download for Mac](https://github.com/jsteelberg716/project-cards/releases/latest/download/Projects.dmg)**. Free, for macOS 26 and the Claude app. On Windows, on Linux or in the terminal, take [the part inside Claude](#install).
-
 ![Before and after: Claude's long list of chats turns into project cards and a page for each project](pictures/loop.gif)
 
 You start a chat, then another, then thirty. The list only shows titles. Projects sorts them by what they are about, and gives everything one project needs a single place: what is live, what is left to do, what was decided, which chat waits for you.
@@ -36,6 +35,7 @@ In the Claude app: **+**, then Plugins, then Add marketplace, type `jsteelberg71
 
 A newer version later: drag it over the old one. macOS then asks for Open Anyway and the switch once more. If Projects is already on under Accessibility, that counts for the older version: click its name there, press −, and turn it on anew.
 The app can put the part inside Claude in for you, so there is no need for both steps.
+
 ## What changes
 
 ### A page for each project
@@ -58,8 +58,11 @@ Start a chat anywhere: it goes to the project you name in your first message, or
 
 <img src="pictures/sides.png" width="560" alt="The left side in dark and light">
 
-### Regular chats belong here too
-A chat from the Chat side stands in the same list as your code sessions, in its project, with the same moving dots while Claude answers.
+### Every chat you have, in one list
+A chat from the Chat side stands in the same list as your code sessions, in its project, with the same moving dots while Claude answers. Those you started on another computer or in the cloud are there too, with a small sign behind the name.
+
+### New work gets its own project
+Once two chats are about something new, a card for it appears by itself, with both in it. One click takes it back, and it stays away.
 
 ### Back to what you wrote
 In an open chat, open “Your messages” on the right. Click one and Claude's window goes there.
@@ -70,8 +73,10 @@ Correct Claude, and it asks whether that should always hold: in this project, or
 ### Chats that know about each other
 Two chats in one folder no longer undo each other's work. Each one knows which files the other is changing, and a `git add -A` or `git reset` that would sweep up the other's work is stopped once, with the reason.
 
-### Long chats go on light by themselves
-At every step Claude reads the whole chat again, so a very long one takes more of your plan for the same reply. Projects lets it go on with a few pages of notes. That happens inside Claude's next answer: same chat, same name, nothing to click, and no message about it. Everything you scroll up to is still there, all that was said is kept as text on your Mac, and Claude looks it up when you ask.
+### Long chats, compacted with one click or by themselves
+At every step Claude reads the whole chat again, so a long one takes more of your plan for the same reply. Once a chat is long, a line over the message box tells you how much more it is, with a **Compact** button. A second later the chat goes on with a few pages of notes: same chat, same name, and no message about it. A very long one compacts by itself, so you don't have to think about it. Everything you scroll up to is still there, all that was said is kept as text on your Mac, and Claude looks it up when you ask.
+
+![The line over the message box: how much more each reply takes, and a Compact button](pictures/compact.png)
 
 ### Nothing printed into your chat
 Some add-ons that remember things for Claude print all their notes into the chat, at every start and every time it is shortened. Where Projects knows the add-on's own switch for that, one so far, it turns the printing off. Claude still gets the notes, and nothing is changed in your settings.

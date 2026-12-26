@@ -4,7 +4,9 @@ import type { EngineInterface as Engine } from 'claude-code'
 
 import * as B from './board'
 import { change, inside, json, map, open, shared, slashes, text, user } from './files'
+import { parse } from './light'
 import type { Light } from './light'
+import type { Short } from './long'
 import { full, meant, places } from './place'
 import { idles, tells } from './proof'
 import { hide, mask } from './secret'
@@ -18,8 +20,8 @@ export let me: Me | undefined
 export type Home = { id: string; name: string; folder: string; rest: boolean }
 /** weak: it ended well, and proves nothing all the same. */
 export type Run = { cmd: string; at: number; ok: boolean; tail: string; weak?: 'idle' | 'hidden' }
-/** This chat, as the others see it, and what it was told last. out: what it goes without, decided when it begins and after a squeeze. kept: what of that it got back. size: what the last answer read. ends: until when Claude keeps that ready. page: the notes the chat goes on with, until they were handed over. lit: when it was made light. apart: the person wrote "(without Projects)", so it is left as Claude makes it. */
-export type Me = B.Busy & { apart?: boolean; home: Home; told?: B.Board; toldOf?: string; mine: string[]; kept: string[]; out?: string[]; runs: Run[]; warned: string[]; fresh?: boolean; size?: number; ends?: number; page?: string; lit?: number[]; sum?: number; from?: number }
+/** This chat, as the others see it, and what it was told last. out: what it goes without, decided when it begins and after a squeeze. kept: what of that it got back. size: what the last answer read. ends: until when Claude keeps that ready. page: the notes the chat goes on with, until they were handed over. lit: when it was compacted. short: what is written down for its next message, see long.ts. hid: how much a reply took when the person put the hint about it away. apart: the person wrote "(without Projects)", so it is left as Claude makes it. */
+export type Me = B.Busy & { apart?: boolean; home: Home; told?: B.Board; toldOf?: string; mine: string[]; kept: string[]; out?: string[]; runs: Run[]; warned: string[]; fresh?: boolean; size?: number; ends?: number; page?: string; lit?: number[]; short?: Short; hid?: number; sum?: number; from?: number }
 
 async function cardsOf($: Engine, dir: string): Promise<Card[]> { return B.list<Card>(json(await text($, dir + '/projects.json')), 'id', 'name', 'folder') }
 const homeOf = (c: Card, home: string): Home => ({ id: c.id, name: c.name || c.id, folder: full(c.folder, home), rest: c.id === 'everything-else' })
@@ -109,7 +111,7 @@ export async function mine($: Engine, said = ''): Promise<Me> {
   if (me?.chat !== chat) {
     const old = json(await text($, `${dir}/busy/${chat}.json`)) as Partial<Me> | undefined, _ = old && await wash($, old as Record<string, unknown>), top = await $.process.run(['git', 'rev-parse', '--show-toplevel'], { cwd, timeoutMs: 4000 }).then(r => (r.exitCode === 0 ? r.stdout.trim() : ''), () => '')
     const home = old?.home ?? (await find($, dir, chat, cwd, said))
-    me = { chat, project: home.id, root: slashes(top || cwd), about: old?.about ?? '', at: old?.at ?? 0, working: false, files: old?.files ?? {}, home, told: old?.told ? B.parse(JSON.stringify(old.told)) : undefined, toldOf: old?.toldOf, mine: old?.mine ?? [], kept: old?.kept ?? [], out: Array.isArray(old?.out) ? old.out : undefined, runs: old?.runs ?? [], warned: old?.warned ?? [], size: old?.size, ends: old?.ends, page: old?.page, lit: old?.lit, sum: old?.sum, from: old?.from }
+    me = { chat, project: home.id, root: slashes(top || cwd), about: old?.about ?? '', at: old?.at ?? 0, working: false, files: old?.files ?? {}, home, told: old?.told ? B.parse(JSON.stringify(old.told)) : undefined, toldOf: old?.toldOf, mine: old?.mine ?? [], kept: old?.kept ?? [], out: Array.isArray(old?.out) ? old.out : undefined, runs: old?.runs ?? [], warned: old?.warned ?? [], size: old?.size, ends: old?.ends, page: old?.page, lit: old?.lit, short: old?.short, hid: old?.hid, sum: old?.sum, from: old?.from }
     me.apart = old ? old.apart === true : apart.test(await $.session.messages().then(l => l.find(x => x.role === 'user')?.text ?? '', () => ''))
     known.looked = 0; known.saved = 0; known.seen = -1
   }
@@ -149,5 +151,11 @@ export async function titles($: Engine): Promise<Record<string, string>> {
   return Object.fromEntries(Object.entries(w).flatMap(([k, v]) => (typeof v?.t === 'string' && v.t ? [[k, B.short(v.t, 60)]] : [])))
 }
 
+/** What the Mac app set: what a chat goes without, and whether long ones are compacted by themselves. Read again once a minute. */
+export async function light($: Engine, anew = false): Promise<Light> {
+  const now = await $.clock.now()
+  if (anew || !known.light || now - known.light.at > 60_000) known.light = { at: now, is: parse(await text($, (await shared($)) + '/light.json')) }
+  return known.light.is
+}
 /** Whether Claude has answered in this chat yet. */
 export function begun($: Engine): Promise<boolean> { return $.session.messages().then(l => l.some(x => x.role === 'assistant'), () => false) }

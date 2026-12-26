@@ -147,7 +147,7 @@ test('nothing of one project, and no key, gets into a piece for all', () => {
 
 test('a chat gets light when it is long, sooner when it has to be read anew anyway', () => {
   const d = (n: number, w: number, c: boolean) => Long.due(n * 1000, w * 1000, c)
-  expect([d(240, 1000, false), d(260, 1000, false), d(140, 1000, true), d(160, 1000, true)]).toEqual([false, true, false, true])
+  expect([d(290, 1000, false), d(310, 1000, false), d(140, 1000, true), d(160, 1000, true)]).toEqual([false, true, false, true])
   expect([d(110, 200, false), d(130, 200, false), d(70, 200, true), d(90, 200, true)]).toEqual([false, true, false, true])
 })
 test('what was said can be written down and read again', () => {

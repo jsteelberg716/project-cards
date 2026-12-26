@@ -69,4 +69,5 @@ New chats 35 % less (31 to 39), long ones 29 % (27 to 31), the first message aft
 - It depends on how many connectors and skills an account has. With none, a new chat saves hardly anything.
 - Making a long chat light costs about 34 cents once, the second message of the long chats. Everything after it is cheaper.
 - Before the rule that a big connector only comes along where two of five chats need it, new chats saved 22 %.
+- Measured with the version of December 24. A chat then compacted by itself from about 250,000 tokens on, since 1.1 from 300,000. The long chats here held about 260,000 after the first message, so today they would compact at the fourth message instead of the second.
 - The messages after the first came from another chat, the same way on both sides.

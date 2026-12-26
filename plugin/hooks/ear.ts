@@ -5,6 +5,8 @@ import type { EngineInterface as Engine } from 'claude-code'
 import { inside, json, map, shared, text } from './files'
 import { full } from './shell'
 
+/** A wish of the person's that isn't words: compact this chat. fresh: it was left for this chat while it wasn't running. */
+export type Wish = (fresh: boolean) => Promise<Record<string, unknown>>
 type Said = { id?: unknown; text?: unknown; asked?: unknown; answers?: unknown }
 type Window = { questions: readonly { question: string }[]; give: (a: Record<string, string>) => void }
 /** What this chat is doing: whether it works, and when it was last spoken to. */
@@ -15,16 +17,17 @@ let chat = ''          // the chat that listens now
 let looking = false
 
 /** Looks every second or so whether an answer lies there, as long as this chat runs. */
-export async function listen($: Engine, now: Now): Promise<void> {
-  await look($, now)
-  $.clock.every(1200, () => { void look($, now).catch(() => { looking = false }) })
+export async function listen($: Engine, now: Now, compact: Wish): Promise<void> {
+  await look($, now, compact, true)
+  $.clock.every(1200, () => { void look($, now, compact).catch(() => { looking = false }) })
 }
-async function look($: Engine, now: Now): Promise<void> {
+async function look($: Engine, now: Now, compact: Wish, fresh = false): Promise<void> {
   if (looking) return
   looking = true
   try {
     const id = await $.session.id(), dir = await shared($)
-    if (id !== chat) { chat = id; await $.fs.write(`${dir}/ears/${id}.json`, JSON.stringify({ at: await $.clock.now() }) + '\n') }          // the app sees by this that it can answer here
+    if (id !== chat) { chat = id; await $.fs.write(`${dir}/ears/${id}.json`, JSON.stringify({ at: await $.clock.now(), can: ['compact'] }) + '\n') }          // the app sees by this that it can answer here, and what else a click can do
+    await wish($, `${dir}/answers/${id}.compact`, compact, fresh)
     const path = `${dir}/answers/${id}.json`, at = await $.fs.stat(path).catch(() => undefined)
     if (at?.kind !== 'file') return
     const said = json(await text($, path)) as Said | undefined
@@ -33,6 +36,13 @@ async function look($: Engine, now: Now): Promise<void> {
     const why = await say($, said, now())
     await $.fs.write(`${dir}/answers/${id}.got.json`, JSON.stringify({ id: said.id, ok: !why, ...(why ? { why } : {}) }) + '\n')
   } finally { looking = false }
+}
+/** The person clicked "Compact" in the app, just now or while this chat wasn't running. */
+async function wish($: Engine, path: string, compact: Wish, fresh: boolean): Promise<void> {
+  if ((await $.fs.stat(`${path}.json`).catch(() => undefined))?.kind !== 'file') return
+  const id = json(await text($, `${path}.json`))?.id
+  try { await $.fs.remove(`${path}.json`) } catch { return }
+  if (typeof id === 'string') await $.fs.write(`${path}.got.json`, JSON.stringify({ id, ...await compact(fresh) }) + '\n')
 }
 /** Says it, or tells why not: a question that is over is not answered any more. */
 async function say($: Engine, s: Said, now: ReturnType<Now>): Promise<string | undefined> {

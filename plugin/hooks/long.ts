@@ -1,4 +1,4 @@
-// Long chats. Every answer reads the whole chat again, so each step of a long one costs more. This keeps it the same chat and makes it light: what was said becomes a page of notes, the last exchanges stay word for word, and all of it is kept as text to look things up in. None of it asks Claude.
+// Long chats. Every answer reads the whole chat again, so each step of a long one costs more. This keeps it the same chat and compacts it: what was said becomes a page of notes, the last exchanges stay word for word, and all of it is kept as text to look things up in. None of it asks Claude.
 
 import type { EngineInterface as Engine, SessionMessage } from 'claude-code'
 
@@ -13,8 +13,9 @@ import { hide } from './secret'
 export type Turn = { at: number; you: string[]; claude: string }
 
 const MIN = 60_000
-/** Above warm a chat is made light when a turn has ended. Above cold it is once the next answer would have to read all of it anew anyway: what Claude keeps ready of a chat goes about an hour after the last answer. Worked out on nine days of real chats. */
-export const due = (size: number, window: number, cold: boolean) => size > (cold ? Math.min(150_000, window * 0.4) : Math.min(250_000, window * 0.6))
+/** Above warm a chat is made light when a turn has ended. Above cold it is once the next answer would have to read all of it anew anyway: what Claude keeps ready of a chat goes about an hour after the last answer. Worked out on nine days of real chats, and once more on a week of them: warm, anything from 230,000 to 420,000 comes within a twentieth of the best. Earlier costs more, because a compacted chat has to be read in anew once. */
+export const limit = (window: number, cold: boolean) => (cold ? Math.min(150_000, window * 0.4) : Math.min(300_000, window * 0.6))
+export const due = (size: number, window: number, cold: boolean) => size > limit(window, cold)
 /** What a person sees of it where Claude never shortens a chat by itself. Everywhere else it happens inside an answer, and the chat says nothing. */
 export const NOTE = 'This chat got long, so it goes on lighter from here. Everything above stays here to read, and Claude can look up all of it. Nothing to do.'
 
@@ -274,7 +275,8 @@ let stood: string | undefined          // where the limit stood
 let armed = false          // it was put there for the turn that runs, and Claude hasn't shortened anything since
 let unseen = false          // the message this turn began with isn't in the list of messages
 let fixed = false          // it can't be moved here, or moving it does nothing
-let laid: Promise<void> | undefined          // what was said before this file was there is being written down
+let wanted = false          // the person asked for this chat to be compacted
+let line: Promise<unknown> = Promise.resolve()          // the notes are written by one at a time
 let given = false          // the notes went along with this turn
 let also: string[] = []          // what Claude said to something the person added while it worked
 let asks = false          // and its next words are that
@@ -322,8 +324,9 @@ export async function end($: Engine, m: Me, answer: string, aborted: boolean, as
   const u = await $.session.usage().catch(() => undefined)
   open = undefined
   await rise($)
-  if (armed && asked && !aborted && (await ripe($, m))) fixed = true
+  if (armed && asked && !aborted && (m.short || (await ripe($, m)))) fixed = true
   armed = false
+  if (fixed && m.short) { m.short = undefined; wanted = true }          // Claude read all of it after all: a command does it once this turn is over
   if (given && asked) m.page = undefined          // a command that never reaches Claude would lose them
   given = false
   if (asked) { m.size = u?.context.tokens ?? m.size; m.ends = u?.promptCache?.expiresAt }
@@ -344,16 +347,37 @@ async function ripe($: Engine, m: Me): Promise<boolean> {
 }
 /** Whether Claude shortens long chats by itself here. Then this can happen inside its next answer, without a word about it in the chat. */
 async function quietly($: Engine): Promise<boolean> { return !fixed && (await $.session.usage({ breakdown: 'summary' }).catch(() => undefined))?.context.breakdown?.isAutoCompactEnabled === true }
-/** A turn is over, or the chat was picked up again. If it is time, all is laid out, and `slip` does it with the next message. Where Claude never shortens a chat itself it is done now, as a command of its own, after this returns: the chat may not be held while it does. */
-export async function lighten($: Engine, m: Me): Promise<void> {
-  if (going || m.working || m.page || !(await ripe($, m))) return
-  if (await quietly($)) return lay($, m, await $.clock.now())
-  going = true
+/** What is written down for the next message of a chat that got long: from then on Claude reads only that. It counts from the moment it lies there, since no reply takes more any more. How many tokens it was, and is. */
+export type Short = { at: number; from: number; to: number }
+/** The person asked for it while Claude works: it is done once this reply is there. */
+export const wants = (on?: boolean): boolean => (on === undefined ? wanted : (wanted = on))
+/** Compacts this chat without asking Claude: all of it is written down now, and `slip` leaves only that with the next message. Undefined: nothing was said yet, or a turn began meanwhile. */
+export async function shorten($: Engine, m: Me): Promise<Short | undefined> {
+  if (m.short) return m.short
+  const u = (await $.session.usage({ breakdown: 'summary' }).catch(() => undefined))?.context, from = u?.tokens ?? m.size ?? 0, now = await $.clock.now()
+  const all = await $.session.messages().catch(() => []), s = await alone(() => compose($, m, all, now))
+  if (!s) { wanted = false; return undefined }
+  if (open) { wanted = true; return undefined }
+  // what Claude has before it in every chat here: its own rules, tools and lists
+  const own = (u?.breakdown?.categories ?? []).reduce((n, c) => n + (c.kind === 'used' && c.id !== 'messages' ? c.tokens : 0), 0) || Math.min(45_000, from)
+  wanted = false
+  m.short = { at: now, from, to: Math.min(from, Math.round(own + s.length / 3.6 + 3000)) }
+  await save($, m, m.at)
+  return m.short
+}
+/** Nothing runs in this chat just now. If it is time, or the person wants it, it is compacted. Where Claude never shortens a chat itself that is a command of its own, after this returns: the chat may not be held while it does. command: it is that. */
+export async function lighten($: Engine, m: Me, auto: boolean): Promise<Short | 'command' | undefined> {
+  if (going || m.working || open || m.page || m.short) return m.short
+  if (!wanted && !(auto && (await ripe($, m)))) return undefined
+  if (!m.apart && (await quietly($))) return shorten($, m)
+  going = !m.apart          // in a chat without Projects it is Claude's own summary
+  wanted = false
   void $.command.run({ command: 'compact', args: '' }).catch(() => undefined).then(() => { $.clock.after(5000, () => { going = false }) })
+  return 'command'
 }
 /** A message comes. If it is time, Claude's own limit goes down to its lowest for this one answer: it then shortens the chat before it reads it, and `hand` says what stays. */
-export async function slip($: Engine, m: Me, hidden = false): Promise<void> {
-  if (going || low || m.page || !(await ripe($, m)) || !(await quietly($))) return
+export async function slip($: Engine, m: Me, auto: boolean, hidden = false): Promise<void> {
+  if (going || low || m.page || !(m.short || wanted || auto && (await ripe($, m))) || !(await quietly($))) return
   stood = await $.env.get('CLAUDE_CODE_AUTO_COMPACT_WINDOW')
   const r = await $.env.set('CLAUDE_CODE_AUTO_COMPACT_WINDOW', '100000')
   if (r.deny) { fixed = true; return }
@@ -375,12 +399,6 @@ export const LATER = 'The lists of your further tools, skills, agents and connec
 export const lowered = () => low
 /** What the person said in the turn that runs now. */
 export const uttered = () => (open?.you ?? []).join('\n')
-/** What was said before this file was there is written down once, by the Mac app: ahead of time, since a long log takes it a moment. */
-function lay($: Engine, m: Me, now: number): Promise<void> { return (laid ??= old($, m, now)) }
-async function old($: Engine, m: Me, now: number): Promise<void> {
-  const to = `${await folder($, m)}/earlier.md`
-  if (!(await $.fs.exists(to).catch(() => true))) await past($, m, to, m.from ?? now)
-}
 /** All that was said in this chat before a moment, written down by the Mac app, if it is there and can. */
 async function past($: Engine, m: Me, to: string, before: number): Promise<boolean> {
   const can = json(await text($, (await shared($)) + '/who.json'))?.can, log = (await $.session.info().catch(() => undefined))?.transcriptPath, home = await user($)
@@ -397,15 +415,11 @@ async function past($: Engine, m: Me, to: string, before: number): Promise<boole
   }
   return false
 }
-/** The squeeze this file asked for: the notes are written, and all that stays is what Claude hasn't answered yet, or one line. Undefined: this one is not ours. */
-export async function hand($: Engine, m: Me, all: readonly SessionMessage[], trigger: string): Promise<{ messages: SessionMessage[] } | { skip: string } | undefined> {
-  if (trigger === 'precompute') return low ? { skip: 'not now' } : undefined          // Claude getting a summary ready ahead of time: nothing to do with this
-  const inside = low && trigger === 'auto', from = inside ? stays(all, unseen) : all.length
-  await rise($)
-  if (!inside && !(going && trigger === 'manual') || from < 0) return undefined
-  going = armed = false
-  await laid?.catch(() => undefined)
-  const dir = await folder($, m), now = await $.clock.now(), messages = all.slice(0, inside ? unanswered(all) : from), here = turns(messages)
+/** One after the other: two at once would write into the same files. */
+function alone<T>(f: () => Promise<T>): Promise<T> { const r = line.then(f, f); line = r.catch(() => undefined); return r }
+/** All that was said is written down, and what the chat goes on with comes back as one page. '': nothing was said yet. */
+async function compose($: Engine, m: Me, messages: readonly SessionMessage[], now: number): Promise<string> {
+  const dir = await folder($, m), here = turns(messages)
   let l = await history($, m)
   if (here.summary) { await $.fs.write(`${dir}/summary.md`, await whole($, here.summary).catch(() => '')); m.sum = now }
   // a chat older than this: all that was said in it is written down too, once. The Mac app reads it from the log in a second or two. Without it, what Claude still has before it has to do
@@ -416,10 +430,22 @@ export async function hand($: Engine, m: Me, all: readonly SessionMessage[], tri
     await $.fs.write(`${dir}/earlier.md`, o.map(write).join('').slice(0, 3_900_000))
     l = [...o, ...l]
   }
-  if (l.length === 0) return { skip: 'nothing was said yet' }
+  if (l.length === 0) return ''
   const files = Object.entries(m.files).sort((a, b) => b[1] - a[1]).map(([f]) => (f.startsWith(m.root + '/') ? f.slice(m.root.length + 1) : f))
-  await $.fs.write(`${dir}/page.md`, page({ turns: l, summary: (await text($, `${dir}/summary.md`)) ?? '', since: here.summary ? here.turns.length : l.filter(t => t.at > (m.sum ?? now)).length, steps: await Promise.all(steps(messages).map(s => safe($, s))), tasks: await Promise.all(tasks(messages).map(s => safe($, s))), runs: await Promise.all(runs.map(s => safe($, s))), files, folder: dir, log: (await $.session.info().catch(() => undefined))?.transcriptPath ?? 'not kept' }))
-  m.page = `${dir}/page.md`; m.lit = [...(m.lit ?? []), now].slice(-40)
+  return page({ turns: l, summary: (await text($, `${dir}/summary.md`)) ?? '', since: here.summary ? here.turns.length : l.filter(t => t.at > (m.sum ?? now)).length, steps: await Promise.all(steps(messages).map(s => safe($, s))), tasks: await Promise.all(tasks(messages).map(s => safe($, s))), runs: await Promise.all(runs.map(s => safe($, s))), files, folder: dir, log: (await $.session.info().catch(() => undefined))?.transcriptPath ?? 'not kept' })
+}
+/** The squeeze this file asked for: the notes are written, and all that stays is what Claude hasn't answered yet, or one line. Undefined: this one is not ours. */
+export async function hand($: Engine, m: Me, all: readonly SessionMessage[], trigger: string): Promise<{ messages: SessionMessage[] } | { skip: string } | undefined> {
+  if (trigger === 'precompute') return low ? { skip: 'not now' } : undefined          // Claude getting a summary ready ahead of time: nothing to do with this
+  const inside = low && trigger === 'auto', from = inside ? stays(all, unseen) : all.length
+  await rise($)
+  if (!inside && !(going && trigger === 'manual') || from < 0) return undefined
+  going = armed = false
+  const now = await $.clock.now(), to = `${await folder($, m)}/page.md`, s = await alone(() => compose($, m, all.slice(0, inside ? unanswered(all) : from), now))
+  if (!s) return { skip: 'nothing was said yet' }
+  await $.fs.write(to, s)
+  wanted = false
+  m.page = to; m.short = undefined; m.hid = undefined; m.lit = [...(m.lit ?? []), now].slice(-40)
   await save($, m, now)
   return { messages: inside ? all.slice(from) : [{ role: 'user', text: NOTE, toolUses: [] }] }
 }
@@ -427,7 +453,8 @@ export async function hand($: Engine, m: Me, all: readonly SessionMessage[], tri
 export async function squeezed($: Engine, m: Me, l: readonly SessionMessage[]): Promise<void> {
   const s = l.find(x => x.role === 'user' && CARRIED.test(x.text))
   if (s) { await $.fs.write(`${await folder($, m)}/summary.md`, await whole($, s.text)); m.sum = await $.clock.now() }
-  m.page = undefined
+  m.page = m.short = m.hid = undefined
+  wanted = false
 }
 /** The notes, with the first words after the chat was made light, and what was said earlier about these. */
 export async function give($: Engine, m: Me, words: string): Promise<string | undefined> {

@@ -2,12 +2,15 @@
 
 /** in: the projects that use it. always: the person wants it everywhere. */
 export type Extra = { id: string; name: string; kind: 'connector' | 'server' | 'plugin' | 'skills' | 'app'; tokens?: number; in?: string[]; always?: boolean; words?: string[] }
-/** long: whether long chats are made light by themselves. */
-export type Light = { v: 1; on: boolean; long: boolean; extras: Extra[] }
+/** What a reply takes: begins, the size of a new chat. each, for a token read again. rest, for everything a reply takes besides. Counted by the Mac app from the person's own week. */
+export type Takes = { begins: number; each: number; rest: number }
+/** long: whether long chats are compacted by themselves. */
+export type Light = { v: 1; on: boolean; long: boolean; extras: Extra[]; takes?: Takes }
 export function parse(text: string | undefined): Light {
   try {
     const j = (JSON.parse(text ?? '') ?? {}) as Partial<Light>
-    return { v: 1, on: j.on !== false, long: j.long !== false, extras: (Array.isArray(j.extras) ? j.extras : []).filter(e => e && typeof e.id === 'string' && typeof e.name === 'string') }
+    const t = j.takes
+    return { v: 1, on: j.on !== false, long: j.long !== false, ...(t && [t.begins, t.each, t.rest].every(n => typeof n === 'number' && n > 0 && n < 1e9) ? { takes: t } : {}), extras: (Array.isArray(j.extras) ? j.extras : []).filter(e => e && typeof e.id === 'string' && typeof e.name === 'string') }
   } catch {
     return { v: 1, on: false, long: true, extras: [] }
   }

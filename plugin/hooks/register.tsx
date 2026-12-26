@@ -1,13 +1,14 @@
 import type { EngineInterface as Engine, Register } from 'claude-code'
 
 import * as B from './board'
-import { begun, known, me, mine, moved, noted, others, save, scrub, titles } from './chats'
+import { begun, known, light, me, mine, moved, noted, others, save, scrub, titles } from './chats'
 import type { Me } from './chats'
 import { change, inside, json, open, shared, slashes, text, user } from './files'
+import { click, row, settle, tend } from './compact'
 import { either, listen, meddles } from './ear'
 import { danger, dirty, touches } from './git'
 import * as L from './light'
-import { abandon, begin, chose, end, engines, give, hand, heard, LATER, lighten, lowered, midway, quote, rise, skills, slip, spoke, squeezed, stopped, uttered, wished } from './long'
+import { abandon, begin, chose, end, engines, give, hand, heard, LATER, lighten, lowered, midway, quote, rise, skills, slip, spoke, squeezed, stopped, uttered, wants, wished } from './long'
 import { offer, pane, redraw } from './pane'
 import * as P from './pool'
 import { idles, outcome } from './proof'
@@ -16,6 +17,7 @@ import { closing, keep, notes, pick } from './recall'
 import type { Note } from './recall'
 import { mask, secret } from './secret'
 import { full, written } from './shell'
+import { sortOut } from './subjects'
 
 const TOOL = 'mcp__projects__project'
 const HOUR = 3_600_000
@@ -44,15 +46,12 @@ async function brief($: Engine, m: Me): Promise<{ role: 'user'; text: string; to
 /** The rules the person set for every project. */
 const everyRule = async ($: Engine) => (await text($, (await shared($)).replace(/project-cards$/, 'rules/projects.md'))) ?? ''
 const boardFile = async ($: Engine, m: Me) => `${await shared($)}/boards/${m.home.id}.json`
-async function light($: Engine, anew = false): Promise<L.Light> {
-  const now = await $.clock.now()
-  if (anew || !known.light || now - known.light.at > 60_000) known.light = { at: now, is: L.parse(await text($, (await shared($)) + '/light.json')) }
-  return known.light.is
-}
-/** A long chat goes on light, unless the person doesn't want that. */
+/** Between two turns: a long chat is compacted, unless the person doesn't want that, and the row over the message box says how it stands. */
 async function ease($: Engine): Promise<void> {
-  const m = await mine($)
-  if (!m.apart && (await light($)).long) await lighten($, m).catch(() => undefined)
+  const m = await mine($), l = await light($)
+  if (wants()) { await settle($, l).catch(() => undefined); return }
+  if (!m.apart) await lighten($, m, l.long).catch(() => undefined)
+  await tend($, l).catch(() => undefined)
 }
 /** What this chat goes without. It stays the same while the chat runs: a list of tools that changes would have the whole chat read anew. */
 async function away($: Engine, m: Me, anew = false): Promise<L.Extra[]> {
@@ -291,6 +290,7 @@ async function remember($: Engine, m: Me, answer: string | undefined): Promise<v
 
 export const register: Register = on => {
   pane(on)
+  row(on)
 
   // Some parts that remember things also print all their notes into the chat, at its start and each time it is shortened. Claude gets them either way. This is their own switch for the printing, turned off in this chat unless the person has set it.
   on('classic.SessionStart', async ($, e, next) => { if ((await $.env.get('CLAUDE_MEM_CONTEXT_SHOW_TERMINAL_OUTPUT')) === undefined) await $.env.set('CLAUDE_MEM_CONTEXT_SHOW_TERMINAL_OUTPUT', 'false'); return next(e) })
@@ -314,12 +314,14 @@ export const register: Register = on => {
         required: ['do'],
       },
     })
-    await listen($, () => ({ working: me?.working === true, began })).catch(() => undefined)
+    await listen($, () => ({ working: me?.working === true, began }), async fresh => click($, await light($), fresh)).catch(() => undefined)
     await $.command.register({ name: 'board', description: 'The board of this project: its goals and their proof, what waits for you, ideas for later, rules' })
     const r = await next(e)
     void scrub($).catch(() => undefined)
     if (await $.session.messages().then(l => l.length > 3, () => false)) await ease($)          // picked up again: light before the first answer reads all of it
     $.clock.every(60_000, () => { if (me && !me.working && (me.size ?? 0) > 60_000) void ease($) })
+    $.clock.every(20_000, () => { if (me?.working) void light($).then(l => tend($, l)).catch(() => undefined) })          // it grows while Claude works
+    $.clock.every(5000, () => { if (me && !me.apart) void sortOut($).catch(() => undefined) })
     return r
   })
 
@@ -345,7 +347,7 @@ export const register: Register = on => {
     const wish = e.origin?.kind === 'task-notification' ? '' : wished(e.text)
     if (!wish && (e.text.trim() || e.origin?.kind === 'task-notification')) {
       if ((await mine($)).apart) return next(e)
-      if (!midway()) { begin(await $.clock.now(), ''); if ((await light($)).long) await slip($, await mine($), e.isMeta).catch(() => undefined) }
+      if (!midway()) { begin(await $.clock.now(), ''); await slip($, await mine($), (await light($)).long, e.isMeta).catch(() => undefined) }
       const notes = await give($, await mine($), '').catch(() => undefined)
       return next(notes ? { ...e, context: [...(e.context ?? []), notes] } : e)
     }
@@ -357,7 +359,7 @@ export const register: Register = on => {
       m.working = true
       began = await $.clock.now()
       begin(began, e.origin?.kind === 'plugin' && !e.origin.asUser ? '' : wish)          // what a part inside Claude says on its own is nobody's wish
-      if (!engines(wish) && (await light($)).long) await slip($, m, e.isMeta).catch(() => undefined)
+      if (!engines(wish)) await slip($, m, (await light($)).long, e.isMeta).catch(() => undefined)
     }
     const notes = await give($, m, wish).catch(() => undefined), back = (await away($, m)).filter(x => L.named(x, wish))
     if (back.length > 0) { m.kept.push(...back.map(x => x.id)); $.ui.invalidate('tool.list') }
@@ -465,7 +467,7 @@ export const register: Register = on => {
     await remember($, me, e.answer).catch(() => undefined)
     coming = []
     if (after && !e.isAborted) void $.prompt.submit({ text: after }).catch(() => undefined)
-    else if (!e.isAborted) await ease($)
+    else $.clock.after(120, () => { if (!e.isAborted || wants()) void ease($); else void light($).then(l => tend($, l)).catch(() => undefined) })          // once the turn is really over: nothing of this holds up the chat
     after = ''
     return r
   })
