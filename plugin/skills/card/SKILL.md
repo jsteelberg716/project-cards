@@ -12,7 +12,7 @@ The app adds a card by itself once a chat has worked in a new folder for a while
 ```bash
 /Applications/Projects.app/Contents/MacOS/Projects -add ~/Developer/new-app
 ```
-It finds the name, picture, color, Xcode project and dev server by itself and says what it added. Then fix what it got wrong in `projects.json`, write the brief (below), and give it a live view if it has no phone app and no website. Never add a card again that the person took off (`seen` in `layout.json`).
+It finds the name, picture, color, Xcode project and dev server by itself and says what it added. Then fix what it got wrong in `projects.json`, write the brief (below), and draw it a cover (below). Never add a card again that the person took off (`seen` in `layout.json`).
 
 ## After every change by hand
 ```bash
@@ -43,10 +43,16 @@ It says in plain words what is wrong (a missing path, a bad pattern, broken JSON
 - `glyph`: the name of an SF Symbol.
 - Picture: `~/.claude/project-cards/icons/<id>.png`, square, 256 px.
 
-## A live view
-What stands in the little window at the top right of the project's page: its app on a phone, its website, a page made for it, or nothing. A phone in the simulator comes first, then a website that is online. The person can pick another one there with a right click. `"stage"` on the project (or on one side) says otherwise: the `id` of a side, an address, `"none"`, or a page made for it, `"<file>.html"` in `~/.claude/project-cards/stages/`. A page named like the project, `stages/<project id>.html`, shows without any entry.
+## A cover
+The picture at the top right of the project's page, `~/.claude/project-cards/covers/<project id>.png` (or .jpg). Without one the app shows the project's icon on its color, so a cover is only worth making when it says more than that. The app loads a new one by itself.
+- 1280 x 800, edge to edge: the app rounds the corners. It is shown at about 380 x 240, so one thing, large, in the middle, with air around it.
+- Drawn for the project, in the colors and shapes of its brand book: its mark, or the one thing it is about. Flat and clean. No words but a name that is part of the mark, no screenshot, film still or file that happens to lie in a folder, nobody else's logo or character.
+- Draw it as SVG in a page and take the picture with a browser without a window. Look at it at 380 x 240 before you leave it there. An older cover is kept as `before-<file>`.
 
-Never use a film, picture or screenshot that happens to lie in a folder as the cover. Make a page when neither a phone nor a site shows the project at its best: the character of an animation project moving, the tide of a tide app by the real clock. Pick the one thing the person would want to see first, and show it large. If nothing about the project is good to look at, set `"none"`.
+## A live view
+A page made for the project can stand there in place of the cover: `~/.claude/project-cards/stages/<project id>.html` shows without any entry. `"stage"` on the project says otherwise: a page's file name, an address, or `"none"` for nothing. A website stands there only when the person picks it with a right click. A simulator never does: each one takes about a gigabyte of memory. It starts from Tools, when the person clicks it.
+
+Make such a page only when something moving shows the project at its best: the character of an animation project, the tide of a tide app by the real clock. Pick the one thing the person would want to see first, and show it large.
 - One file, everything in it. Pictures and films lie beside it or in the project's own folders; `<!-- root: public -->` in the first lines names the folder of the project that paths begin in. Nothing comes from the internet.
 - The window is nearly a square: about 380 x 320 points, 300 x 250 on a small screen, and up to 1100 x 770 when the person makes it large. Fill it at any size, with the main thing in the middle and no words smaller than 12 points. The app rounds the corners; what lies around it follows the Mac's light or dark look.
 - It starts by itself and goes on quietly. No intro, no title, no buttons, no sound, no flashing. Colors from the project's brand book.

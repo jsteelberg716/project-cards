@@ -39,9 +39,9 @@ The app can put the part inside Claude in for you, so there is no need for both 
 ## What changes
 
 ### A page for each project
-Its chats stand in the middle, sorted by topic, the one that waits for you on top. On the right is a bar made for that project: its site or its iPhone app, live, then its goals, its tools and its files. Click a name there and its part folds away, click again and it opens. Point at a spot in the live window and say what should change there.
+Its chats stand in the middle, sorted by topic, the one that waits for you on top. On the right is a bar made for that project: its cover, then its goals, its tools and its files. Click a name there and its part folds away, click again and it opens. Point at a spot in the live window and say what should change there.
 
-![A project's page: its chats by topic, and on the right its live window, goals, tools and files](pictures/page.png)
+![A project's page: its chats by topic, and on the right its cover, goals, tools and files](pictures/page.png)
 
 ### Done means shown
 Say what you want. Claude writes it down as goals that can be checked. A goal only counts with proof: a new picture, or a test that passed after the last change. Then you check it off, or send it back with a word.
