@@ -29,7 +29,7 @@ In the Claude app: **+**, then Plugins, then Add marketplace, type `jsteelberg71
 
 **For Mac.**
 1. Download [Projects.dmg](https://github.com/jsteelberg716/project-cards/releases/latest/download/Projects.dmg), open it and drag Projects into Applications.
-1. macOS says it can't check the app, because it isn't registered with Apple yet. Click Done, then open System Settings, Privacy & Security, scroll down to Projects and click Open Anyway. That's once for each version.
+1. macOS says it can't check the app, because it isn't registered with Apple yet. Click Done, not Move to Trash. Then open System Settings, Privacy & Security, scroll down to Projects, click Open Anyway, confirm with Open Anyway and your Mac's password. That's once for each version.
 2. Open it. It asks for one switch, Accessibility, because it has to see where Claude's window and buttons are, and press them for you. If some of your projects lie in Documents or on the Desktop, macOS asks once more whether it may look there.
 3. It finds your projects by itself, from your own chats. Leave out what you don't want, and that's it.
 
@@ -54,7 +54,7 @@ Questions, finished goals, rules Claude suggests, replies you haven't read. From
 ![Waiting for you](pictures/waiting.png)
 
 ### The left side
-Start a chat anywhere: it goes to the project you name in your first message, or to the one whose files it works on. The projects you use are on top, quiet ones move away by themselves. Rest the pointer on a chat and it says what it is doing. Dark and light follow your Mac.
+Start a chat anywhere: it goes to the project you name in your first message, or to the one whose files it works on. The projects you work on these days are on top, quiet ones move away by themselves. Rest the pointer on a chat and it says what it is doing. Dark and light follow your Mac.
 
 <img src="pictures/sides.png" width="560" alt="The left side in dark and light">
 

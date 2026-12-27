@@ -104,12 +104,17 @@ export async function scrub($: Engine): Promise<void> {
   }
   if (all) await $.fs.write(mark, JSON.stringify({ at: now }) + '\n')
 }
+/** Whether git keeps this folder, or one around it. Asked without git itself: on a Mac that has no developer tools, the mere call makes macOS offer to install them, in every new chat. */
+export async function tracked($: Engine, dir: string): Promise<boolean> {
+  for (let d = slashes(dir).replace(/\/+$/, ''), n = 0; d && n < 40; d = d.slice(0, d.lastIndexOf('/')), n++) if (await $.fs.exists(`${d}/.git`).catch(() => false)) return true
+  return false
+}
 export async function mine($: Engine, said = ''): Promise<Me> {
   const chat = await $.session.id()
   if (me?.chat === chat && !said) return me
   const dir = await shared($), cwd = await $.session.cwd()
   if (me?.chat !== chat) {
-    const old = json(await text($, `${dir}/busy/${chat}.json`)) as Partial<Me> | undefined, _ = old && await wash($, old as Record<string, unknown>), top = await $.process.run(['git', 'rev-parse', '--show-toplevel'], { cwd, timeoutMs: 4000 }).then(r => (r.exitCode === 0 ? r.stdout.trim() : ''), () => '')
+    const old = json(await text($, `${dir}/busy/${chat}.json`)) as Partial<Me> | undefined, _ = old && await wash($, old as Record<string, unknown>), top = !(await tracked($, cwd)) ? '' : await $.process.run(['git', 'rev-parse', '--show-toplevel'], { cwd, timeoutMs: 4000 }).then(r => (r.exitCode === 0 ? r.stdout.trim() : ''), () => '')
     const home = old?.home ?? (await find($, dir, chat, cwd, said))
     me = { chat, project: home.id, root: slashes(top || cwd), about: old?.about ?? '', at: old?.at ?? 0, working: false, files: old?.files ?? {}, home, told: old?.told ? B.parse(JSON.stringify(old.told)) : undefined, toldOf: old?.toldOf, mine: old?.mine ?? [], kept: old?.kept ?? [], out: Array.isArray(old?.out) ? old.out : undefined, runs: old?.runs ?? [], warned: old?.warned ?? [], size: old?.size, ends: old?.ends, page: old?.page, lit: old?.lit, short: old?.short, hid: old?.hid, sum: old?.sum, from: old?.from }
     me.apart = old ? old.apart === true : apart.test(await $.session.messages().then(l => l.find(x => x.role === 'user')?.text ?? '', () => ''))

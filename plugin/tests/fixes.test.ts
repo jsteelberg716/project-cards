@@ -10,7 +10,7 @@ import { full, written } from '../hooks/shell'
 
 const HOME = '/home/a', DIR = HOME + '/.claude/project-cards', APP = HOME + '/shop', BOARD = DIR + '/boards/shop.json', BUSY = DIR + '/busy/', DAY = 86_400_000
 const plain = (p: string) => p.replace(/\\/g, '/').replace(/^[A-Za-z]:/, '')
-type Odd = { unreadable?: string; locked?: string; ages?: Record<string, number>; status?: string; masks?: string }
+type Odd = { unreadable?: string; locked?: string; ages?: Record<string, number>; status?: string; masks?: string; chat?: string; runs?: string[] }
 /** A computer in memory. What a test wants to be odd about it is in `odd`. */
 function world(on: any, more: Record<string, string>, odd: Odd = {}) {
   const files: Record<string, string> = { [DIR + '/folders.json']: JSON.stringify({ [APP]: 'shop' }), ...more }, v: Record<string, number> = {}
@@ -22,9 +22,9 @@ function world(on: any, more: Record<string, string>, odd: Odd = {}) {
   on('fs.remove', (_: any, e: any) => { delete files[plain(e.path)]; return { value: undefined } })
   on('fs.write', (_: any, e: any) => { const p = plain(e.path), is = files[p] === undefined ? 0 : v[p] ?? 1; return odd.locked === p || e.ifVersion !== undefined && e.ifVersion !== is ? { value: { isSet: false, version: is } } : { value: { isSet: true, version: set(p, e.text) } } })
   on('env.get', (_: any, e: any) => ({ value: e.name === 'HOME' ? HOME : undefined }))
-  on('session.id', () => ({ value: 'chat-1' })); on('session.cwd', () => ({ value: APP })); on('session.repo', () => ({ value: { root: APP } })); on('session.messages', () => ({ value: [] }))
+  on('session.id', () => ({ value: odd.chat ?? 'chat-1' })); on('session.cwd', () => ({ value: APP })); on('session.repo', () => ({ value: { root: APP } })); on('session.messages', () => ({ value: [] }))
   on('session.redact', (_: any, e: any) => ({ value: odd.masks ? e.text.split(odd.masks).join('[REDACTED]') : e.text })); on('session.usage', () => ({ deny: 'no' }))
-  on('process.run', (_: any, e: any) => ({ value: { exitCode: 0, stdout: JSON.stringify(e).includes('--porcelain') ? odd.status ?? '' : APP + '\n', stderr: '' } }))
+  on('process.run', (_: any, e: any) => (odd.runs?.push(JSON.stringify(e)), { value: { exitCode: 0, stdout: JSON.stringify(e).includes('--porcelain') ? odd.status ?? '' : APP + '\n', stderr: '' } }))
   on('ui.toast', () => ({ value: undefined })); on('ui.invalidate', () => ({ value: undefined }))
   return files
 }
@@ -208,4 +208,12 @@ test('a message that was refused leaves no trace', async ($: any, on: any) => {
   await say($, 'Second words')
   expect(JSON.parse(f[BUSY + 'chat-1.json']!).working).toBe(true)
   expect(got.some(s => s.includes('Goal a'))).toBe(true)          // the board comes with the first message that goes in
+})
+
+// On a Mac without Apple's developer tools the mere call of git makes macOS offer to install them.
+for (const [name, more, wanted] of [['no', {}, 0], ['a', { [HOME + '/.git']: '' }, 1]] as const) test(`in a folder with ${name} git around it, git is called ${wanted} times at the start of a chat`, async ($: any, on: any) => {
+  mock.clock(on)
+  const runs: string[] = []; world(on, more, { chat: 'chat-git-' + name, runs })
+  await ask($, { do: 'later', text: 'An idea' })
+  expect(runs.filter(r => r.includes('rev-parse')).length).toBe(wanted)
 })
